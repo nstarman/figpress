@@ -1,6 +1,6 @@
 {
   "name": "@nstarkman/figpress",
-  "version": "20261028.0.0",
+  "version": "20261201.0.0",
   "description": "The home of the figpress family: packages for the figures of scientific papers, in print and on the web.",
   "type": "module",
   "bin": {
