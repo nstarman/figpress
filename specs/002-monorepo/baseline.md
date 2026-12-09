@@ -46,3 +46,9 @@ gallery address, the old repositories' archived notices, the redirects) run with
   git-ignored and regenerable, so no repository content was affected.
 - figpress-plotly's `.gitignore` does not list `.venv`; uv's own `.venv/.gitignore` hides it. When
   that package is imported its `.gitignore` is merged into the root's, which already covers it.
+
+## Progress log
+
+- 2026-12-09, stage 1: `figpress` moved to `packages/figpress` (#5, `472309b`) and released through
+  the new workflow as `figpress/v2026.12.09` (#6, `5399987`): PyPI 2026.12.9, npm 20261209.0.0,
+  both listing all three members; the existing trusted publishers accepted the monorepo layout.

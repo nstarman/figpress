@@ -65,7 +65,7 @@ PyPI and npm after a prefixed-tag release.
 - [X] T014 [P] [US5] Root `AGENTS.md` (what each package is, how to run one package's tests from the root, how to release by prefixed tag, how specs and the constitution work, the layout) and a root `README.md`; `packages/figpress/AGENTS.md` keeps the package's own guidance
 - [X] T015 [US1] Verify: `python3 -m unittest discover -s packages/figpress/tests`, `node --test`, `uv build` in the package folder, the wheel and the tarball contain `family.json`, `scripts/build_site.py`'s output equals the current site byte for byte (diff against a build from `main`)
 - [X] T016 [US1] Open the stage 1 pull request, CI ran its own `changes`, `repo`, `figpress` and `ci` jobs on the pull request (merged as `472309b`); the one-line package and root checks are the next two pull requests (a package-only change, a root-only change)
-- [ ] T017 [US2] Release `figpress` from the new scheme: a version-bump pull request (PyPI `YYYY.MM.DD`, npm `YYYYMMDD.0.0`, changelog), a dry run of `release.yml`, then — with the maintainer's yes — the tag `figpress/vYYYY.MM.DD`; confirm PyPI and npm have it and the existing trusted publishers accepted the new layout
+- [X] T017 [US2] Release `figpress` from the new scheme: a version-bump pull request (PyPI `YYYY.MM.DD`, npm `YYYYMMDD.0.0`, changelog), a dry run of `release.yml`, then — with the maintainer's yes — the tag `figpress/vYYYY.MM.DD`; confirm PyPI and npm have it and the existing trusted publishers accepted the new layout (done 2026-12-09: `figpress/v2026.12.09`, PyPI 2026.12.9 and npm 20261209.0.0; `pipx run figpress` and `npx @nstarkman/figpress` list all three members)
 
 **Checkpoint**: one package in the monorepo, released through the new workflow
 
@@ -129,7 +129,7 @@ monorepo, and the old repositories are archived.
 - [ ] T043 [P] [US3] Pull request to `nstarman/syw-site`: the README link and the CI comment that name `nstarman/figpress-apps`
 - [ ] T044 [US3] Metadata: each package's `Repository`, `Homepage` and docs links and the `family.json` entries point at `https://github.com/nstarman/figpress` (`…/tree/main/packages/<name>`); they reach the indexes with each package's next release
 - [ ] T045 [US3] Run the full `scripts/check_inventory.py --install`; every row passes; record it in `specs/002-monorepo/baseline.md`
-- [ ] T046 [M] [US3] The maintainer says yes, then each of `nstarman/figpress-plotly`, `figpress-bokeh` and `figpress-apps` is archived (`gh api -X PATCH repos/nstarman/<name> -F archived=true`); afterwards check that the old gallery address still redirects (an archived repository keeps serving its last Pages deployment; if it does not, the redirect moves to the fallback in the plan's risks)
+- [ ] T046 [M] [US3] The maintainer says yes, then each of `nstarman/figpress-plotly`, `figpress-bokeh` and `figpress-apps` is archived (`gh api -X PATCH repos/nstarman/<name> -F archived=true`), **not deleted** (the maintainer agreed on 2026-12-09: figpress-apps hosts the gallery redirect, and published pages and pins link to all three); afterwards check that the old gallery address still redirects (an archived repository keeps serving its last Pages deployment; if it does not, the redirect moves to the fallback in the plan's risks)
 - [ ] T047 [US5] Set `nstarman/figpress` to squash-merge only (`allow_merge_commit=false`, `allow_rebase_merge=false`), as its constitution says; update its description and topics
 
 **Checkpoint**: one repository; old addresses redirect; old repositories archived
