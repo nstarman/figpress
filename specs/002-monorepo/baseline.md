@@ -52,3 +52,7 @@ gallery address, the old repositories' archived notices, the redirects) run with
 - 2026-12-09, stage 1: `figpress` moved to `packages/figpress` (#5, `472309b`) and released through
   the new workflow as `figpress/v2026.12.09` (#6, `5399987`): PyPI 2026.12.9, npm 20261209.0.0,
   both listing all three members; the existing trusted publishers accepted the monorepo layout.
+- 2026-12-09, stage 2 (PR #8): figpress-plotly and figpress-bokeh imported with history. From their
+  new folders the suites match the baseline exactly: figpress-plotly 54 Python + 15 JS, figpress-bokeh
+  56 Python + 7 JS (smoke: 15 and 13, run by CI on Ubuntu, all passing, with each example built in
+  under 30 s). History: 7 + 3 commits, identical subjects, authors and dates; tags prefixed.
