@@ -10,7 +10,7 @@ from pathlib import Path
 
 __all__ = ("__version__", "family")
 
-__version__ = "2026.12.01"
+__version__ = "2026.12.09"
 
 
 def family() -> dict:

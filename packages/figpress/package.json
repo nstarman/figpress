@@ -1,6 +1,6 @@
 {
   "name": "@nstarkman/figpress",
-  "version": "20261201.0.0",
+  "version": "20261209.0.0",
   "description": "The home of the figpress family: packages for the figures of scientific papers, in print and on the web.",
   "type": "module",
   "bin": {
@@ -17,7 +17,8 @@
   "homepage": "https://nstarkman.space/figpress/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nstarman/figpress.git"
+    "url": "git+https://github.com/nstarman/figpress.git",
+    "directory": "packages/figpress"
   },
   "engines": {
     "node": ">=18"

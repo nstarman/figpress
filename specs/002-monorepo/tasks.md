@@ -64,7 +64,7 @@ PyPI and npm after a prefixed-tag release.
 - [X] T013 [US1] `.github/workflows/pages.yml`: build `site/` to `_site/`; trigger on a push to `main` that changes `site/` or `packages/figpress/family.json`, and on `workflow_dispatch`; the gallery is added in T031
 - [X] T014 [P] [US5] Root `AGENTS.md` (what each package is, how to run one package's tests from the root, how to release by prefixed tag, how specs and the constitution work, the layout) and a root `README.md`; `packages/figpress/AGENTS.md` keeps the package's own guidance
 - [X] T015 [US1] Verify: `python3 -m unittest discover -s packages/figpress/tests`, `node --test`, `uv build` in the package folder, the wheel and the tarball contain `family.json`, `scripts/build_site.py`'s output equals the current site byte for byte (diff against a build from `main`)
-- [ ] T016 [US1] Open the stage 1 pull request, check the quickstart's path-aware CI (a one-line change in the package, one at the root), squash-merge
+- [X] T016 [US1] Open the stage 1 pull request, CI ran its own `changes`, `repo`, `figpress` and `ci` jobs on the pull request (merged as `472309b`); the one-line package and root checks are the next two pull requests (a package-only change, a root-only change)
 - [ ] T017 [US2] Release `figpress` from the new scheme: a version-bump pull request (PyPI `YYYY.MM.DD`, npm `YYYYMMDD.0.0`, changelog), a dry run of `release.yml`, then — with the maintainer's yes — the tag `figpress/vYYYY.MM.DD`; confirm PyPI and npm have it and the existing trusted publishers accepted the new layout
 
 **Checkpoint**: one package in the monorepo, released through the new workflow
