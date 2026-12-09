@@ -34,5 +34,6 @@
 - The feature is about repositories, package indexes and releases, so PyPI, npm, GitHub and git are
   part of what is specified, as in the family-home spec; no layout, workflow or tool is chosen
   here (the plan does that).
-- One decision is the maintainer's and is recorded as an assumption, not a marker, because the plan
-  works with either answer: the gallery's new address (`nstarkman.space/figpress/apps/`).
+- One decision was the maintainer's and is recorded as an assumption, not a marker, because the plan
+  works with either answer: the gallery's new address (`nstarkman.space/figpress/apps/`), confirmed
+  on 2026-12-09.

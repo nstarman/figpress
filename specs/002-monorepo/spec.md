@@ -239,8 +239,8 @@ its package; every spec folder of the four repositories is present and its links
   is a separate later feature (`003`), and a uv workspace waits for it: the packages' Python
   ranges differ (3.11 or newer; 3.12 or newer) and one shared lock would force the newest.
 - The gallery moves from `nstarkman.space/figpress-apps/` to `nstarkman.space/figpress/apps/`,
-  because one repository has one GitHub Pages site. The old address redirects. (The maintainer
-  confirms this address before the gallery step.)
+  because one repository has one GitHub Pages site. The old address redirects. (Confirmed by the
+  maintainer on 2026-12-09.)
 - Tags already published keep their names in the old repositories, which stay readable; copies
   with a package prefix are made in the monorepo for packages' history.
 - The maintainer registers trusted publishers on PyPI and npm, sets repository secrets and

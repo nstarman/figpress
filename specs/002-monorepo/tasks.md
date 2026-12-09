@@ -34,7 +34,7 @@ writes to them (a redirect page and a README each) and the only irreversible ste
 - [ ] T001 Record in `specs/002-monorepo/baseline.md`, for each of the four repositories at `origin/main`: the commit, the test commands, the number of tests passing, the time, the tags and branches, the published versions on PyPI and npm
 - [ ] T002 [P] [US3] Write `scripts/check_inventory.py`: runs the rows of `contracts/compatibility.md` that need only the network (addresses, redirects with status and final address, `npm view`, `pip index versions`, the marketplace pins' refs exist); `--install` also installs each pin in a scratch venv; exit 1 and name each failing row
 - [ ] T003 [US3] Run `scripts/check_inventory.py` against today's addresses and record the result in `baseline.md` (rows that cannot pass yet, such as the new gallery address, are listed as "after the move")
-- [ ] T004 [M] [US3] The maintainer confirms the gallery's new address `https://nstarkman.space/figpress/apps/` (spec Assumptions); if not, the address is decided before T031
+- [X] T004 [M] [US3] The maintainer confirms the gallery's new address `https://nstarkman.space/figpress/apps/` (spec Assumptions): confirmed 2026-12-09
 
 **Checkpoint**: baseline recorded; the inventory passes on today's addresses
 
@@ -146,7 +146,7 @@ monorepo, and the old repositories are archived.
 
 ## Dependencies
 
-- T001–T004 → everything. T004 before T031.
+- T001–T003 → everything. (T004, the gallery address, is confirmed.)
 - Stage 1 (T005–T017) before stage 2: the workflows and the change detector are what the imports plug into.
 - Stage 2 (T018–T027) before stage 3: trusted publishing for the shared `release.yml` is proven on
   the two simpler packages first. T026 (maintainer) before T027.
