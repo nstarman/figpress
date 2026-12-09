@@ -103,7 +103,7 @@ AGENTS.md  README.md  LICENSE
 3. **Import figpress-apps**: history, tags and `versions/*` branches renamed; its CI matrix, the
    Cloudflare preview, the gallery in `pages.yml` at `/apps/`, its `scripts/version.py`; copy the
    current `release.yml` onto the backport branches; register its trusted publisher; release it
-   once from the monorepo; confirm the gallery address with the maintainer first.
+   once from the monorepo (the gallery address is confirmed).
 4. **Redirect, repoint and archive**: constitution 2.0.0 and merged agent guides; redirect site on
    the old gallery address; pull requests to the skills marketplace, `nstarman.github.io` and
    syw-site; README pointers in the old repositories; run the inventory; archive the three
@@ -116,7 +116,7 @@ first that does, and only a redirect page and a README per repository.
 
 | Risk | Mitigation |
 |---|---|
-| The gallery address changes | redirect site with path-preserving 404 (R7); the inventory tests the paper's `globe/` link; maintainer confirms the address first |
+| The gallery address changes | redirect site with path-preserving 404 (R7); the inventory tests the paper's `globe/` link; the address is confirmed |
 | A trusted-publisher entry is wrong or missing | each is registered and checked by a real release in stages 1–3, before anything is archived; the old entries stay |
 | A release workflow publishes the wrong package | the tag names the package and nothing else triggers a publish; the parser has a test; `check` and tests run before publishing |
 | Required checks hang on skipped jobs | one aggregate `ci` job reports always (R6) |
