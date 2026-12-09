@@ -235,7 +235,9 @@ its package; every spec folder of the four repositories is present and its links
   environments (`github-pages`, `pypi`, `npm`) and the trusted publishers of the `figpress`
   package.
 - The three other repositories are folded in with their history (about 30 commits in all) and then
-  archived; nothing is deleted.
+  archived; nothing is deleted, now or later (agreed by the maintainer on 2026-12-09: the old
+  gallery address's redirect is served by the archived figpress-apps repository, and published
+  package pages and skill pins link to all three).
 - Packages stay independent at runtime. Sharing the code figpress-bokeh copied from figpress-plotly
   is a separate later feature (`003`), and a uv workspace waits for it: the packages' Python
   ranges differ (3.11 or newer; 3.12 or newer) and one shared lock would force the newest.
