@@ -6,7 +6,8 @@ Read `.specify/memory/constitution.md` first; it overrides this file.
 
 > The family is being folded into this repository one package at a time
 > ([`specs/002-monorepo`](specs/002-monorepo/spec.md)). Until a package is imported its code is in its
-> own repository; `packages/` lists what is here.
+> own repository; `packages/` lists what is here (today figpress, figpress-plotly and figpress-bokeh;
+> figpress-apps is next). An imported package keeps its history: `git log -- packages/<name>`.
 
 ## Layout
 
@@ -15,7 +16,7 @@ packages/<name>/        one package: its own pyproject.toml / package.json, src/
                         AGENTS.md, scripts/version.py, release.json (and specs/ once imported)
   figpress/               the family's home package on PyPI and npm: lists the members; holds family.json
 site/                   the family website's builder and style (family.json → _site/, GitHub Pages)
-scripts/                tag.py, changed.py, check_family.py, check_inventory.py (CI and release helpers)
+scripts/                tag.py, changed.py, check_family.py, check_links.py, check_inventory.py (CI and release helpers)
 tests/                  tests of the site and those scripts: python3 -m unittest discover -s tests
 .github/workflows/      ci.yml (one result, `ci`), release.yml (one workflow, every package), pages.yml
 .specify/  specs/       one Spec Kit (v1.1.3); family-wide features live in specs/
@@ -28,6 +29,7 @@ its folder, with that package's own tooling (see its `AGENTS.md`):
 
 ```bash
 cd packages/figpress && python3 -m unittest discover -s tests && node --test "tests/*.test.mjs"
+cd packages/figpress-bokeh && uv run pytest && node --test "tests/*.test.mjs"     # plotly: the same
 ```
 
 CI runs a package's jobs only when its folder (or `scripts/`, `.github/`) changes

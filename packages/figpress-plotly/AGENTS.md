@@ -2,7 +2,7 @@
 
 figpress-plotly makes a paper's figures in Plotly so that one definition gives the print figure
 (PDF) and a matching interactive web figure. Part of the figpress family. Read
-`.specify/memory/constitution.md` first; it overrides this file.
+`constitution.md` in this folder first (the family's own rules are in the root `.specify/memory/constitution.md`); it overrides this file.
 
 ## Layout
 
@@ -18,7 +18,7 @@ examples/bands/             a port: matched within 1 pt to its matplotlib refere
 examples/native/            a new figure with a paper style, no reference
 scripts/version.py          tag → PyPI and npm versions; check / set
 tests/                      uv run pytest; node --test "tests/*.test.mjs"; uv run pytest -m smoke (browser)
-.specify/, specs/           Spec Kit (v1.1.3): specify → plan → tasks → implement
+constitution.md, specs/     the package's principles and its Spec Kit features (Spec Kit itself is at the repository root)
 ```
 
 Checks: the bands example's PDF must pass `figpress-plotly compare` against `reference.pdf` within
@@ -28,14 +28,19 @@ Checks: the bands example's PDF must pass `figpress-plotly compare` against `ref
 
 ## Releasing
 
-Versions are dates. A tag `vYYYY.MM.DD` (or `vYYYY.MM.DD.N`, N = 2, 3, … for another release the
-same day) publishes PyPI `YYYY.MM.DD[.N]` and npm `YYYYMMDD.0.N` (N = 0 for the day's first):
+Versions are dates. A tag `figpress-plotly/vYYYY.MM.DD` (or `figpress-plotly/vYYYY.MM.DD.N`, N = 2, 3, … for another
+release the same day) publishes PyPI `YYYY.MM.DD[.N]` and npm `YYYYMMDD.0.N` (N = 0 for the day's first). `main` takes pull requests only, so a release is a
+version-bump pull request, then the tag on the merged commit:
 
 ```bash
-python scripts/version.py set v2026.10.29     # writes src/figpress_plotly/__init__.py and package.json
-git commit -am "Release v2026.10.29" && git tag v2026.10.29 && git push --follow-tags
+cd packages/figpress-plotly && python3 scripts/version.py set v2026.12.15      # writes src/figpress_plotly/__init__.py and package.json
+# add the changelog section, open a pull request, squash-merge it; then:
+git switch main && git pull && git tag figpress-plotly/v2026.12.15 && git push origin figpress-plotly/v2026.12.15
 ```
 
-`release.yml` checks the versions against the tag, builds, and publishes with trusted publishing
-from the `pypi` and `npm` environments; a version already on an index is skipped. No token is
-stored. npm's first release was published by hand (trusted publishing needs an existing package).
+`release.yml` (shared by every package: see the root `AGENTS.md`) checks the versions against the tag,
+runs this package's tests (`release.json`), builds, and publishes with trusted publishing from the
+`pypi` and `npm` environments; a version already on an index is skipped. No token is stored.
+The npm package's repository field names this repository and its folder (`directory`): npm refuses a
+provenance publish whose repository differs from the workflow's. A dry run, which tests and builds and publishes nothing:
+`gh workflow run release.yml -f package=figpress-plotly`.

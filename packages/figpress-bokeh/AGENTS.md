@@ -3,7 +3,7 @@
 figpress-bokeh makes a paper's figures in Bokeh so that one definition gives the print figure
 (PDF) and a matching interactive web figure. Part of the figpress family; the sibling of
 figpress-plotly (`../figpress-plotly`), whose design it follows. Read
-`.specify/memory/constitution.md` first; it overrides this file.
+`constitution.md` in this folder first (the family's own rules are in the root `.specify/memory/constitution.md`); it overrides this file.
 
 ## Layout
 
@@ -17,7 +17,7 @@ src/figpress_bokeh/         the PyPI package (import figpress_bokeh as fb)
   compare.py cli.py           PDF vs reference, per panel; figpress-bokeh build | compare
 examples/bands/ grid/       ports matched within 1 pt to their matplotlib references (reference.py)
 tests/                      uv run --group dev pytest
-.specify/, specs/           Spec Kit (v1.1.3): specify → plan → tasks → implement
+constitution.md, specs/     the package's principles and its Spec Kit features (Spec Kit itself is at the repository root)
 ```
 
 Checks: both examples' PDFs must pass `compare` against their `reference.pdf` within 1 pt
@@ -25,14 +25,18 @@ Checks: both examples' PDFs must pass `compare` against their `reference.pdf` wi
 
 ## Releasing
 
-Versions are dates. A tag `vYYYY.MM.DD` (or `vYYYY.MM.DD.N`, N = 2, 3, … for another release the
-same day) publishes PyPI `YYYY.MM.DD[.N]`:
+Versions are dates. A tag `figpress-bokeh/vYYYY.MM.DD` (or `figpress-bokeh/vYYYY.MM.DD.N`, N = 2, 3, … for another
+release the same day) publishes PyPI `YYYY.MM.DD[.N]`. `main` takes pull requests only, so a release is a
+version-bump pull request, then the tag on the merged commit:
 
 ```bash
-python3 scripts/version.py set v2026.12.01     # writes src/figpress_bokeh/__init__.py
-git commit -am "Release v2026.12.01" && git tag v2026.12.01 && git push --follow-tags
+cd packages/figpress-bokeh && python3 scripts/version.py set v2026.12.15      # writes src/figpress_bokeh/__init__.py
+# add the changelog section, open a pull request, squash-merge it; then:
+git switch main && git pull && git tag figpress-bokeh/v2026.12.15 && git push origin figpress-bokeh/v2026.12.15
 ```
 
-`release.yml` checks the version against the tag, runs the tests, builds, and publishes with
-trusted publishing from the `pypi` environment; a version already on PyPI is skipped. No token is
-stored. There is no npm package yet (constitution, Principle VI).
+`release.yml` (shared by every package: see the root `AGENTS.md`) checks the version against the tag,
+runs this package's tests (`release.json`), builds, and publishes with trusted publishing from the
+`pypi` and `npm` environments; a version already on an index is skipped. No token is stored.
+There is no npm package yet (constitution, Principle VI). A dry run, which tests and builds and publishes nothing:
+`gh workflow run release.yml -f package=figpress-bokeh`.

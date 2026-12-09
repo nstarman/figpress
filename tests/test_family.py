@@ -19,7 +19,7 @@ def member(name, npm=False):
     return {"name": name, "purpose": "x", "repository": "r", "docs": "d", "indexes": indexes, "released": True}
 
 
-def tree(root: Path, members, folders, npm=()):
+def tree(root: Path, members, folders, npm=(), private=()):
     (root / "packages" / "figpress").mkdir(parents=True, exist_ok=True)
     (root / "packages" / "figpress" / "family.json").write_text(json.dumps({"members": members}))
     for name in folders:
@@ -28,17 +28,25 @@ def tree(root: Path, members, folders, npm=()):
         (d / "pyproject.toml").write_text(f'[project]\nname = "{name}"\n')
         if name in npm:
             (d / "package.json").write_text(json.dumps({"name": f"@nstarkman/{name}"}))
+        if name in private:  # a package.json that only lets `node --test` run: not an npm package
+            (d / "package.json").write_text(json.dumps({"private": True, "type": "module"}))
 
 
 class FamilyTest(unittest.TestCase):
-    def check(self, members, folders, npm=()):
+    def check(self, members, folders, npm=(), private=()):
         with tempfile.TemporaryDirectory() as tmp:
-            tree(Path(tmp), members, folders, npm)
+            tree(Path(tmp), members, folders, npm, private)
             return check_family.problems(Path(tmp), pending=())
 
     def test_agreeing(self):
         # `figpress` is the list's home and need not be a member; it may be, with matching names
         self.assertEqual(self.check([member("figpress-bokeh")], ["figpress", "figpress-bokeh"]), [])
+
+    def test_a_private_package_json_is_not_an_npm_package(self):
+        self.assertEqual(self.check([member("figpress-bokeh")], ["figpress", "figpress-bokeh"],
+                                    private=["figpress-bokeh"]), [])
+        p = self.check([member("figpress-bokeh", npm=True)], ["figpress", "figpress-bokeh"], private=["figpress-bokeh"])
+        self.assertTrue(any("npm" in line and "private" in line for line in p), p)
 
     def test_the_home_package_may_be_listed_with_npm(self):
         self.assertEqual(self.check([member("figpress", npm=True)], ["figpress"], npm=["figpress"]), [])

@@ -15,6 +15,8 @@ own repository, listed on the website.
 | Package | Here | On the website |
 |---|---|---|
 | [`figpress`](packages/figpress/) | the family's home package: lists the members | PyPI, npm |
+| [`figpress-plotly`](packages/figpress-plotly/) | a paper's figures in Plotly | PyPI, npm |
+| [`figpress-bokeh`](packages/figpress-bokeh/) | a paper's figures in Bokeh | PyPI |
 
 ## Licence
 

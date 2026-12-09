@@ -15,7 +15,7 @@ SCOPE = "@nstarkman/"
 HOME = "figpress"  # the package that holds the list
 # Members whose folders are not in this repository yet (specs/002-monorepo/tasks.md): each name is
 # removed when its package is imported (T020, T028), and the set is then empty.
-PENDING = {"figpress-plotly", "figpress-bokeh", "figpress-apps"}
+PENDING = {"figpress-apps"}
 
 
 def problems(root: Path = ROOT, pending=PENDING) -> list[str]:
@@ -38,12 +38,14 @@ def problems(root: Path = ROOT, pending=PENDING) -> list[str]:
         elif "pypi" in idx:
             out.append(f"packages/{name}: family.json lists a PyPI package but there is no pyproject.toml")
         js = pkg / "package.json"
-        if js.exists():
-            have = json.loads(js.read_text(encoding="utf-8")).get("name")
+        data = json.loads(js.read_text(encoding="utf-8")) if js.exists() else {}
+        if data and not data.get("private"):
+            have = data.get("name")
             if have != SCOPE + name or idx.get("npm") != SCOPE + name:
                 out.append(f"packages/{name}: npm name {have!r}, family.json npm {idx.get('npm')!r}; want {SCOPE + name!r} in both")
         elif "npm" in idx:
-            out.append(f"packages/{name}: family.json lists an npm package but there is no package.json")
+            why = "its package.json is private" if data else "there is no package.json"
+            out.append(f"packages/{name}: family.json lists an npm package but {why}")
     return out
 
 

@@ -14,7 +14,8 @@
   "homepage": "https://nstarkman.space/figpress/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nstarman/figpress-plotly.git"
+    "url": "git+https://github.com/nstarman/figpress.git",
+    "directory": "packages/figpress-plotly"
   },
   "engines": {
     "node": ">=18"

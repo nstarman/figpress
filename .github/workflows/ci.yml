@@ -33,6 +33,8 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: packages/ and family.json agree
         run: python3 scripts/check_family.py
+      - name: Relative links in the Markdown resolve
+        run: python3 scripts/check_links.py
       - name: The website builds
         run: python3 site/build_site.py
 
@@ -66,9 +68,128 @@ jobs:
           npm install "$GITHUB_WORKSPACE"/packages/figpress/nstarkman-figpress-*.tgz
           npx figpress
 
+  figpress-plotly:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress-plotly')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/figpress-plotly
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Versions agree
+        run: python3 scripts/version.py check
+      - name: Python tests
+        run: uv run pytest -v
+      - name: Runtime tests
+        run: node --test "tests/*.test.mjs"
+      - name: The example, built and compared with its reference
+        run: |
+          start=$SECONDS
+          uv run figpress-plotly build examples/bands/figure.py:bands --out build/
+          echo "built in $((SECONDS - start)) s"; test $((SECONDS - start)) -lt 30  # SC-006
+          uv run figpress-plotly compare build/bands.pdf examples/bands/reference.pdf --tol 1 --overlay build/overlay.png
+          uv run figpress-plotly build examples/native/figure.py:rotation --out build/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figpress-plotly-example
+          path: packages/figpress-plotly/build/
+      - name: The Python package builds and imports
+        run: |
+          uv build
+          uv run --no-project --with dist/*.whl python -c "import figpress_plotly as f; print(f.__version__)"
+      - name: The npm package packs and imports
+        run: |
+          npm pack
+          mkdir /tmp/try && cd /tmp/try && npm init -y >/dev/null
+          npm install "$GITHUB_WORKSPACE"/packages/figpress-plotly/nstarkman-figpress-plotly-*.tgz
+          node --input-type=module -e "import { version } from \"@nstarkman/figpress-plotly\"; console.log(version)"
+
+  figpress-plotly-smoke:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress-plotly')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/figpress-plotly
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - name: Playwright's Chromium
+        run: uv run playwright install --with-deps chromium
+      - name: The web figure in a browser (hover, toggles, resize, offline, overlay at three widths)
+        run: uv run pytest -m smoke -v
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: figpress-plotly-smoke
+          path: packages/figpress-plotly/build/smoke/
+
+  figpress-bokeh:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress-bokeh')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/figpress-bokeh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Version matches its tag form
+        run: python3 scripts/version.py check
+      - name: Python tests (Chrome comes with the runner image)
+        run: uv run pytest -v
+      - name: Runtime tests
+        run: node --test "tests/*.test.mjs"
+      - name: The examples, built and compared with their references (each under 30 s)
+        run: |
+          for name in bands grid; do
+            start=$SECONDS
+            uv run figpress-bokeh build examples/$name/figure.py:$name --out build/
+            echo "$name built in $((SECONDS - start)) s"; test $((SECONDS - start)) -lt 30
+            uv run figpress-bokeh compare build/$name.pdf examples/$name/reference.pdf --tol 1 --overlay build/$name-overlay.png
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figpress-bokeh-examples
+          path: packages/figpress-bokeh/build/
+      - name: The Python package builds and imports
+        run: |
+          uv build
+          uv run --no-project --with dist/*.whl python -c "import figpress_bokeh as f; print(f.__version__)"
+
+  figpress-bokeh-smoke:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress-bokeh')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/figpress-bokeh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - name: Playwright's Chromium
+        run: uv run playwright install --with-deps chromium
+      - name: The web figures in a browser (hover, toggles, resize, theme, offline, overlay at three widths)
+        run: uv run pytest -m smoke -v
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: figpress-bokeh-smoke
+          path: packages/figpress-bokeh/build/smoke/
+
   ci:
     if: always()
-    needs: [changes, repo, figpress]
+    needs: [changes, repo, figpress, figpress-plotly, figpress-plotly-smoke, figpress-bokeh, figpress-bokeh-smoke]
     runs-on: ubuntu-latest
     steps:
       - name: Every job that was needed passed (a skipped job was not needed)
