@@ -1,9 +1,14 @@
 name: Website
 
-# Builds the family's website from family.json and deploys it to GitHub Pages.
+# Builds the family's website from packages/figpress/family.json and deploys it to GitHub Pages.
+# (The gallery joins it under /apps/ when figpress-apps is imported: specs/002-monorepo/tasks.md T031.)
 on:
   push:
     branches: [main]
+    paths:
+      - "site/**"
+      - "packages/figpress/family.json"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
-      - run: python3 scripts/build_site.py _site
+      - run: python3 site/build_site.py _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

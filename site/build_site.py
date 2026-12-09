@@ -1,6 +1,6 @@
-"""Build the family's website from family.json: _site/index.html and _site/style.css.
+"""Build the family's website from packages/figpress/family.json: _site/index.html and _site/style.css.
 
-    python scripts/build_site.py [OUT]     (OUT defaults to _site)
+    python3 site/build_site.py [OUT]     (OUT defaults to _site)
 """
 
 import json
@@ -48,7 +48,7 @@ def page(f: dict) -> str:
 
 
 def build(out: Path) -> Path:
-    f = json.loads((ROOT / "family.json").read_text(encoding="utf-8"))
+    f = json.loads((ROOT / "packages" / "figpress" / "family.json").read_text(encoding="utf-8"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page(f), encoding="utf-8")
     shutil.copyfile(ROOT / "site" / "style.css", out / "style.css")

@@ -161,10 +161,11 @@ links the repository; a paper's published link points at the gallery's `globe/` 
 
 - **Decision**: `family.json` moves to `packages/figpress/family.json`, so the `figpress` package
   builds from its own folder (its sdist and wheel contain it, as now) and the website's builder
-  reads it there. A test in `packages/figpress` (run by CI on every change) checks that every
-  `packages/*` folder is a member whose `name` equals the folder, the PyPI name in its
-  `pyproject.toml` and (if it has an npm index) the `name` in its `package.json`, and that every
-  member has a folder.
+  reads it there. `scripts/check_family.py`, run by a root test on every change, checks that every
+  `packages/*` folder except `figpress` (the list's home, not a member of it) is a member whose
+  `name` equals the folder, the PyPI name in its `pyproject.toml` and (if it has an npm index) the
+  `name` in its `package.json`, and that every member has a folder. Members whose packages are not
+  imported yet are in an explicit `PENDING` set that shrinks to empty as each is imported.
 - **Rationale**: removes the failure that happened (a package added, the list and bundles
   behind), without inventing a generator; the list's prose (purpose, notes) is not metadata.
 - **Note**: the bundled copy in a published `figpress` release still needs a release to refresh;
@@ -178,6 +179,11 @@ links the repository; a paper's published link points at the gallery's `globe/` 
   `…/tree/main/packages/<name>#readme`. `family.json` entries change the same way. Already
   published versions keep their old links; the old repositories stay readable and say where
   they moved.
+- **npm provenance**: npm refuses to publish with provenance when `package.json`'s `repository.url`
+  differs from the repository the workflow runs in. So before a package's first monorepo release its
+  `package.json` `repository` must be `git+https://github.com/nstarman/figpress.git` with
+  `"directory": "packages/<name>"` (figpress's already names this repository). PyPI trusted
+  publishing has no such check.
 - **Rationale**: PyPI and npm metadata cannot be edited after a release.
 
 ## R11. The skills and other consumers
