@@ -1,0 +1,22 @@
+{
+  "name": "@nstarkman/figpress-plotly",
+  "version": "20261029.0.2",
+  "description": "A paper's figures in Plotly: the print figure and a matching interactive web figure from one definition. In early development.",
+  "type": "module",
+  "exports": "./src/figpress_plotly/js/index.js",
+  "files": [
+    "src/figpress_plotly/js/index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "Nathaniel Starkman",
+  "homepage": "https://nstarkman.space/figpress/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nstarman/figpress-plotly.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
