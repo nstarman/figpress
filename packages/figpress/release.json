@@ -1,0 +1,4 @@
+{
+  "npm": true,
+  "test": "python3 -m unittest discover -s tests && node --test \"tests/*.test.mjs\""
+}

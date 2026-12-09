@@ -95,7 +95,7 @@ AGENTS.md  README.md  LICENSE
    check has a "same as before".
 1. **Restructure figpress**: move its package into `packages/figpress/`, the site builder into
    `site/`, make CI path-aware (`changes` job and the aggregate), write the new `release.yml` and
-   `pages.yml`, add the family-list check. Release `figpress` once with the new tag scheme
+   `pages.yml`, add the family-list check (`scripts/check_family.py`, with a `PENDING` set). Release `figpress` once with the new tag scheme
    (`figpress/v…`) to prove the workflow, PyPI and npm.
 2. **Import figpress-plotly and figpress-bokeh** (both Python + Chrome): filter-repo their clones
    into `packages/<name>/`, merge, make their CI jobs part of `ci.yml`, drop their `.specify/`,

@@ -1,40 +1,20 @@
 # figpress
 
-Packages for the figures of scientific papers: figures that go to press as print figures and to
-the web as interactive ones.
+Packages for the figures of scientific papers: figures that go to press as print figures and to the
+web as interactive ones.
 
 The family's website, **<https://nstarkman.space/figpress/>**, lists every member with what it is
-for and how to install it. The members today:
+for and how to install it. Run `pipx run figpress` (or `npx @nstarkman/figpress`) for the same list.
 
-- **[figpress-plotly](https://github.com/nstarman/figpress-plotly)**: a paper's figures in Plotly.
-  One definition gives the print figure the paper publishes and a matching interactive web figure
-  that can do more.
-- **[figpress-bokeh](https://github.com/nstarman/figpress-bokeh)**: a paper's figures in Bokeh,
-  with the same one-definition approach, and several panels placed exactly on one page.
-- **[figpress-apps](https://github.com/nstarman/figpress-apps)**: interactive apps that are the
-  counterparts of a paper's figures, built from the paper's own data and published next to the
-  PDF. Formerly figkit.
+This repository holds the family's packages under [`packages/`](packages/), the website
+([`site/`](site/)) and the rules they share. Each package builds, tests and releases on its own; see
+[AGENTS.md](AGENTS.md). The family is being folded into this repository one package at a time
+([`specs/002-monorepo`](specs/002-monorepo/spec.md)); until a package is imported it lives in its
+own repository, listed on the website.
 
-This repository hosts the website and the small `figpress` package, on
-[PyPI](https://pypi.org/project/figpress/) as `figpress` and on
-[npm](https://www.npmjs.com/package/@nstarkman/figpress) as `@nstarkman/figpress`, which prints the
-same list:
-
-```bash
-pipx run figpress        # or: uvx figpress
-npx @nstarkman/figpress
-```
-
-## Developing
-
-```bash
-python -m unittest discover -s tests     # site, CLI, versions
-node --test "tests/*.test.mjs"                  # npm CLI
-python scripts/build_site.py              # → _site/index.html
-```
-
-The members are listed once, in [`family.json`](family.json); the website and both packages read
-it. Releases are dated: see [AGENTS.md](AGENTS.md).
+| Package | Here | On the website |
+|---|---|---|
+| [`figpress`](packages/figpress/) | the family's home package: lists the members | PyPI, npm |
 
 ## Licence
 

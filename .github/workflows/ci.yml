@@ -1,5 +1,7 @@
 name: CI
 
+# One result for a pull request: `ci`. The jobs behind it run for the packages a change touches
+# (scripts/changed.py) and the repository checks run every time, so a required check always reports.
 on:
   pull_request:
   push:
@@ -9,8 +11,38 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  changes:
     runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.select.outputs.packages }}
+      site: ${{ steps.select.outputs.site }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: select
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/changed.py "${BASE:-0}" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+
+  repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Repository tests (tags, change detection, family list, website)
+        run: python3 -m unittest discover -s tests -v
+      - name: packages/ and family.json agree
+        run: python3 scripts/check_family.py
+      - name: The website builds
+        run: python3 site/build_site.py
+
+  figpress:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/figpress
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
@@ -23,8 +55,6 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: npm CLI tests
         run: node --test "tests/*.test.mjs"
-      - name: Website builds
-        run: python3 scripts/build_site.py
       - name: The Python package builds and runs
         run: |
           uv build
@@ -33,5 +63,13 @@ jobs:
         run: |
           npm pack
           mkdir /tmp/try && cd /tmp/try && npm init -y >/dev/null
-          npm install "$GITHUB_WORKSPACE"/nstarkman-figpress-*.tgz
+          npm install "$GITHUB_WORKSPACE"/packages/figpress/nstarkman-figpress-*.tgz
           npx figpress
+
+  ci:
+    if: always()
+    needs: [changes, repo, figpress]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job that was needed passed (a skipped job was not needed)
+        run: exit ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 1 || 0 }}

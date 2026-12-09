@@ -1,36 +1,60 @@
 # AGENTS.md
 
-figpress is the home of the figpress family (packages for the figures of scientific papers, in
-print and on the web): its website and the small `figpress` package on PyPI and npm. Read
-`.specify/memory/constitution.md` first; it overrides this file.
+figpress is the home of the figpress family: packages for the figures of scientific papers, in print
+and on the web. This repository holds the family's packages, its website and the rules they share.
+Read `.specify/memory/constitution.md` first; it overrides this file.
+
+> The family is being folded into this repository one package at a time
+> ([`specs/002-monorepo`](specs/002-monorepo/spec.md)). Until a package is imported its code is in its
+> own repository; `packages/` lists what is here.
 
 ## Layout
 
 ```
-family.json                 the family's members — the one list; the site and both packages read it
-scripts/build_site.py       family.json → _site/ (GitHub Pages, deployed by pages.yml)
-scripts/version.py          tag → PyPI and npm versions; check / set
-src/figpress/               the PyPI package (`figpress`, `python -m figpress`)
-bin/figpress.js             the npm package's CLI
-tests/                      python -m unittest discover -s tests; node --test "tests/*.test.mjs"
-.specify/, specs/           Spec Kit (v1.1.3): specify → plan → tasks → implement
+packages/<name>/        one package: its own pyproject.toml / package.json, src/, tests/, CHANGELOG.md,
+                        AGENTS.md, scripts/version.py, release.json (and specs/ once imported)
+  figpress/               the family's home package on PyPI and npm: lists the members; holds family.json
+site/                   the family website's builder and style (family.json → _site/, GitHub Pages)
+scripts/                tag.py, changed.py, check_family.py, check_inventory.py (CI and release helpers)
+tests/                  tests of the site and those scripts: python3 -m unittest discover -s tests
+.github/workflows/      ci.yml (one result, `ci`), release.yml (one workflow, every package), pages.yml
+.specify/  specs/       one Spec Kit (v1.1.3); family-wide features live in specs/
 ```
 
-## Adding a member
+## Working on one package
 
-Add an entry to `family.json` (name, purpose, repository, docs, indexes, released) and open a pull
-request. Set `released` to true once the member's first release is on its indexes.
-
-## Releasing
-
-Versions are dates. A tag `vYYYY.MM.DD` (or `vYYYY.MM.DD.N`, N = 2, 3, … for another release the
-same day) publishes PyPI `YYYY.MM.DD[.N]` and npm `YYYYMMDD.0.N` (N = 0 for the day's first):
+Each package builds, tests and installs on its own (no package needs another). Run its checks from
+its folder, with that package's own tooling (see its `AGENTS.md`):
 
 ```bash
-python scripts/version.py set v2026.10.29     # writes src/figpress/__init__.py and package.json
-git commit -am "Release v2026.10.29" && git tag v2026.10.29 && git push --follow-tags
+cd packages/figpress && python3 -m unittest discover -s tests && node --test "tests/*.test.mjs"
 ```
 
-`release.yml` checks the versions against the tag, builds, and publishes with trusted publishing
-from the `pypi` and `npm` environments; a version already on an index is skipped. No token is
-stored. npm's first release was published by hand (trusted publishing needs an existing package).
+CI runs a package's jobs only when its folder (or `scripts/`, `.github/`) changes
+(`scripts/changed.py`), plus the repository checks every time; `ci` is the single result.
+
+## Releasing a package
+
+A release tag names the package and the version: `<package>/vYYYY.MM.DD[.N]` (N = 2, 3, … for
+another release the same day), for example `figpress/v2026.12.15`. The tag publishes only that
+package, to PyPI and (if `release.json` says `"npm": true`) npm, with trusted publishing and no
+stored token. `release.yml` resolves the package from the tag (`scripts/tag.py`), checks the tag
+against the package's version, runs its tests (`release.json`'s `test`), builds, then publishes; a tag
+that names no folder of `packages/` publishes nothing. A dry run, which publishes nothing:
+`gh workflow run release.yml -f package=<name>`.
+
+`main` takes pull requests only (squash merges). A release is a pull request that bumps the version
+and the changelog, then the tag on the merged commit. The details per package are in its `AGENTS.md`.
+
+## Adding a package
+
+Add `packages/<name>/` with its project metadata and `release.json`, and an entry in
+`packages/figpress/family.json`; CI fails if the folder and the list disagree
+(`scripts/check_family.py`).
+
+## Specs and the constitution
+
+Features go through Spec Kit: specify, plan, tasks, implement. Family-wide features are in `specs/`;
+a package's own specs are in `packages/<name>/specs/` with their numbers unchanged (run them with
+`SPECIFY_FEATURE_DIRECTORY=packages/<name>/specs/NNN-…`). The constitution holds the family's rules
+and, once the packages are imported, each package's principles.

@@ -192,7 +192,8 @@ its package; every spec folder of the four repositories is present and its links
 - **FR-010**: Each old repository MUST be archived, not deleted, after the monorepo has released
   every package once, with a README that says where the package moved.
 - **FR-011**: The family list MUST live in one file inside the `figpress` package's folder, and CI
-  MUST fail when a package folder is missing from it or a name in it differs from the package's.
+  MUST fail when a package folder (other than `figpress`, the list's home) is missing from it or a
+  name in it differs from the package's.
 - **FR-012**: There MUST be one Spec Kit setup at the root and one merged constitution holding the
   family's rules and each package's principles verbatim. Each package's specs MUST keep their
   numbers and folders so links in them stay valid; family-wide specs live in the root `specs/`.

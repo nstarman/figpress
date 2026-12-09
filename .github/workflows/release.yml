@@ -1,18 +1,58 @@
 name: Release
 
-# A tag vYYYY.MM.DD[.N] publishes figpress to PyPI (YYYY.MM.DD[.N]) and @nstarkman/figpress to npm (YYYYMMDD.0.N) with
-# trusted publishing: no token is stored. A version already on an index is skipped, so the first
-# npm release, published by hand, does not fail the workflow.
+# A tag <package>/vYYYY.MM.DD[.N] publishes that package, and only it: to PyPI (YYYY.MM.DD[.N]) and,
+# if packages/<package>/release.json says so, to npm (YYYYMMDD.0.N), both with trusted publishing
+# (no token is stored). A version already on an index is skipped. A tag that names no package
+# publishes nothing. Run by hand with a package name, it tests and builds that package and
+# publishes nothing (a dry run).
 on:
   push:
-    tags: ["v*"]
+    tags: ["*/v*"]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "A folder of packages/ to test and build; nothing is published"
+        required: true
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  resolve:
     runs-on: ubuntu-latest
+    outputs:
+      package: ${{ steps.tag.outputs.package }}
+      tag: ${{ steps.tag.outputs.tag }}
+      npm: ${{ steps.config.outputs.npm }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: tag
+        env:
+          EVENT: ${{ github.event_name }}
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            # the tag the package's own version names
+            version=$(cd "packages/$PACKAGE" && python3 scripts/version.py check | sed -E 's/^ok: (v[^ ]+) .*/\1/')
+            full="$PACKAGE/$version"
+          else
+            full="$GITHUB_REF_NAME"
+          fi
+          python3 scripts/tag.py "$full" >> "$GITHUB_OUTPUT"  # a refused tag prints to stderr and fails the step
+      - id: config
+        env:
+          PACKAGE: ${{ steps.tag.outputs.package }}
+        run: python3 -c "import json,os; print('npm=' + str(json.load(open(f'packages/{os.environ[\"PACKAGE\"]}/release.json'))['npm']).lower())" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: resolve
+    runs-on: ubuntu-latest
+    env:
+      PACKAGE: ${{ needs.resolve.outputs.package }}
+      TAG: ${{ needs.resolve.outputs.tag }}
+    defaults:
+      run:
+        working-directory: packages/${{ needs.resolve.outputs.package }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
@@ -20,17 +60,21 @@ jobs:
         with:
           node-version: "24"
       - name: The versions match the tag
-        run: python3 scripts/version.py check "$GITHUB_REF_NAME"
-      - run: python3 -m unittest discover -s tests -v
-      - run: node --test "tests/*.test.mjs"
+        run: python3 scripts/version.py check "$TAG"
+      - name: The package's tests
+        run: bash -c "$(python3 -c 'import json; print(json.load(open("release.json"))["test"])')"
       - run: uv build
+      - name: The npm package packs
+        if: needs.resolve.outputs.npm == 'true'
+        run: npm pack --dry-run
       - uses: actions/upload-artifact@v7
         with:
           name: dist
-          path: dist/
+          path: packages/${{ needs.resolve.outputs.package }}/dist/
 
   pypi:
-    needs: build
+    needs: [resolve, build]
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -45,11 +89,15 @@ jobs:
           skip-existing: true
 
   npm:
-    needs: build
+    needs: [resolve, build]
+    if: github.event_name == 'push' && needs.resolve.outputs.npm == 'true'
     runs-on: ubuntu-latest
     environment: npm
     permissions:
       id-token: write
+    defaults:
+      run:
+        working-directory: packages/${{ needs.resolve.outputs.package }}
     steps:
       - uses: actions/checkout@v7
       # Trusted publishing needs npm 11.5.1 or newer; Node 24 ships it.
@@ -59,9 +107,10 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       - name: Publish (unless this version is already on npm)
         run: |
+          name=$(node -p "require('./package.json').name")
           v=$(node -p "require('./package.json').version")
-          if npm view "@nstarkman/figpress@$v" version >/dev/null 2>&1; then
-            echo "::notice::@nstarkman/figpress@$v is already on npm."
+          if npm view "$name@$v" version >/dev/null 2>&1; then
+            echo "::notice::$name@$v is already on npm."
           else
             npm publish --provenance --access public
           fi

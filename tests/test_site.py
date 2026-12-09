@@ -1,4 +1,4 @@
-"""scripts/build_site.py: the website lists every member of family.json."""
+"""site/build_site.py: the website lists every member of family.json."""
 
 import importlib.util
 import json
@@ -7,10 +7,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build_site.py")
+spec = importlib.util.spec_from_file_location("build_site", ROOT / "site" / "build_site.py")
 build_site = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_site)
-FAMILY = json.loads((ROOT / "family.json").read_text(encoding="utf-8"))
+FAMILY = json.loads((ROOT / "packages" / "figpress" / "family.json").read_text(encoding="utf-8"))
 
 
 class SiteTest(unittest.TestCase):
