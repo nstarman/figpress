@@ -20,6 +20,20 @@
         "figpress-plotly": "tests/test_shared_fonts_core.py",
         "figpress-bokeh": "tests/test_shared_fonts_core.py"
       }
+    },
+    {
+      "source": "shared/mathtext.py",
+      "copies": {
+        "figpress-plotly": "src/figpress_plotly/_mathtext.py",
+        "figpress-bokeh": "src/figpress_bokeh/_mathtext.py"
+      }
+    },
+    {
+      "source": "shared/tests/test_mathtext.py",
+      "copies": {
+        "figpress-plotly": "tests/test_shared_mathtext.py",
+        "figpress-bokeh": "tests/test_shared_mathtext.py"
+      }
     }
   ]
 }

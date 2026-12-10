@@ -54,12 +54,12 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 
 ### The maths parser (one pull request)
 
-- [ ] T011 [US1] Write `shared/tests/test_mathtext.py` from the `runs` cases in `packages/figpress-plotly/tests/test_text.py` and `packages/figpress-bokeh/tests/test_text.py` (every case in either, once); it fails until T012
-- [ ] T012 [US1] Create `shared/mathtext.py` from `runs`, `_group_end`, `_atom`, `_math` and the tables `GREEK`, `SYMBOLS`, `UPRIGHT`, `BINARY`, `MEDIUM`, `_TOKEN`, `SCRIPT` of `packages/figpress-plotly/src/figpress_plotly/text.py` (they import nothing from the package); check it parses on Python 3.11
-- [ ] T013 [US1] Add it and its test to `shared/manifest.json` (`_mathtext.py`, `test_shared_mathtext.py`), run the script
-- [ ] T014 [P] [US1] In `packages/figpress-plotly/src/figpress_plotly/text.py` import `runs` and the tables from `._mathtext` and delete the duplicates; `tex`, `width`, `text`, `stack`, `frac` stay
-- [ ] T015 [P] [US1] In `packages/figpress-bokeh/src/figpress_bokeh/text.py` do the same and delete the "parser is copied from … at f6d48b2" sentence
-- [ ] T016 [US1] Remove the parser cases from both packages' `tests/test_text.py` that the shared test now covers; run both suites
+- [x] T011 [US1] Write `shared/tests/test_mathtext.py` from the `runs` cases in `packages/figpress-plotly/tests/test_text.py` and `packages/figpress-bokeh/tests/test_text.py` (every case in either, once); it fails until T012
+- [x] T012 [US1] Create `shared/mathtext.py` from `runs`, `_group_end`, `_atom`, `_math` and the tables `GREEK`, `SYMBOLS`, `UPRIGHT`, `BINARY`, `MEDIUM`, `_TOKEN`, `SCRIPT` of `packages/figpress-plotly/src/figpress_plotly/text.py` (they import nothing from the package); check it parses on Python 3.11
+- [x] T013 [US1] Add it and its test to `shared/manifest.json` (`_mathtext.py`, `test_shared_mathtext.py`), run the script
+- [x] T014 [P] [US1] In `packages/figpress-plotly/src/figpress_plotly/text.py` import `runs` and the tables from `._mathtext` and delete the duplicates; `tex`, `width`, `text`, `stack`, `frac` stay
+- [x] T015 [P] [US1] In `packages/figpress-bokeh/src/figpress_bokeh/text.py` do the same and delete the "parser is copied from … at f6d48b2" sentence
+- [x] T016 [US1] Remove the parser cases from both packages' `tests/test_text.py` that the shared test now covers; run both suites
 
 ### compare (one pull request)
 

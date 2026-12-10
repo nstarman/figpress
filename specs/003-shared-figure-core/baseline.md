@@ -32,3 +32,7 @@ uvx --python 3.12 --with matplotlib --from figpress-bokeh==2026.12.10 figpress-b
   The four examples built from this branch match the released references: every element within
   0.01 pt (plotly bands 25, plotly native 18, bokeh bands 25, bokeh grid 30 elements, all +0.00).
   The `repo` job also runs `sync_shared.py --check` (the first half of T031; the `changed.py` rule is T030).
+- 2026-12-10, T011–T016: the maths parser (`runs` and its tables, 96 lines, identical in both
+  packages' `text.py`) is `shared/mathtext.py`, with 4 shared tests (the cases of both packages,
+  once). figpress-plotly 62 passed, figpress-bokeh 64 passed. The four examples built from the branch
+  match the released PDFs within 0.01 pt again (25, 18, 25 and 30 elements, all +0.00).

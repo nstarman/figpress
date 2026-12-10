@@ -3,33 +3,12 @@ import pytest
 
 from figpress_plotly import dejavu
 from figpress_plotly.figure import Figure
-from figpress_plotly.text import frac, runs, stack, tex, text, width
-
-
-def test_runs_follow_mathtext():
-    assert runs(r"Rate $\lambda_{\rm C}$") == [("Rate ", "text", None), ("λ", "math_italic", None),
-                                                ("C", "math_upright", "sub")]
-    assert runs(r"$x^2 - 1$") == [("x", "math_italic", None), ("2", "math_upright", "sup"),
-                                  ("\u2005−\u20051", "math_upright", None)]
-    assert runs(r"$-\mathrm{SI} \in \Gamma$") == [("−SI\u2005∈\u2005Γ", "math_upright", None)]
-
-
-def test_a_script_on_the_text_before():
-    assert runs(r"km s$^{-1}$") == [("km s", "text", None), ("−1", "math_upright", "sup")]
+from figpress_plotly.text import frac, stack, tex, text, width
 
 
 def test_tex_is_plotly_markup_in_the_paper_fonts():
     assert tex(r"a $p_{\rm A}$ & b") == ('a <span style="font-family:fp-math-it">p</span>'
                                           '<sub><span style="font-family:fp-math-rm">A</span></sub> &amp; b')
-
-
-def test_unsupported_and_malformed_math_are_named():
-    with pytest.raises(ValueError, match=r"\\frac"):
-        tex(r"$\frac{1}{2}$")
-    with pytest.raises(ValueError, match="nested"):
-        tex(r"$x^{y^2}$")
-    with pytest.raises(ValueError, match="braces"):
-        tex(r"$x^{2$")
 
 
 def build(fn):
