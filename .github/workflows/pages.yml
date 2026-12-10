@@ -2,8 +2,9 @@ name: Website
 
 # Builds the family's website (packages/figpress/family.json) and, under /apps/, the gallery of the
 # latest figpress-apps release, and deploys both to GitHub Pages: nstarkman.space/figpress/ and
-# nstarkman.space/figpress/apps/ (site/build_pages.py). A figpress-apps release rebuilds it, because
-# the gallery shows the released package.
+# nstarkman.space/figpress/apps/ (site/build_pages.py). The github-pages environment only accepts
+# deployments from main, so a figpress-apps release (a tag) cannot deploy itself (the first attempt
+# was rejected); instead this runs on main when a figpress-apps Release run succeeds.
 on:
   push:
     branches: [main]
@@ -11,8 +12,9 @@ on:
       - "site/**"
       - "packages/figpress/family.json"
       - ".github/workflows/pages.yml"
-  release:
-    types: [published]
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +28,8 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'figpress-apps/')
+    # A Release run rebuilds it only when it succeeded for a figpress-apps tag (the gallery shows the released package).
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'figpress-apps/'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages

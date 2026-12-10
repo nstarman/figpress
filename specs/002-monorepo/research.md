@@ -121,7 +121,9 @@ links the repository; a paper's published link points at the gallery's `globe/` 
 - **Decision**: `pages.yml` builds one artefact: the family website at `/` and the figpress-apps
   gallery at `/apps/`, so the addresses are `nstarkman.space/figpress/` and
   `nstarkman.space/figpress/apps/`. It runs on a push to `main` that changes `site/` or
-  `packages/figpress/family.json`, and on a `figpress-apps/v*` release; the gallery part is built
+  `packages/figpress/family.json`, and when a `Release` run for a `figpress-apps/v*` tag succeeds (a
+  `workflow_run` trigger: the `github-pages` environment accepts deployments only from `main`, and
+  the `release` event runs on the tag, which it rejected); the gallery part is built
   from the **latest `figpress-apps/v*` tag** (checked out beside `main`), as today's gallery is
   "built with the released package". The Cloudflare preview job moves with figpress-apps' CI and
   builds the gallery the same way.

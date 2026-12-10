@@ -2,7 +2,8 @@
 
     uv run python examples/gallery.py site
 
-Used by gallery.yml (GitHub Pages, on release) and by the pull-request previews in tests.yml.
+Used by site/build_pages.py at the repository root (GitHub Pages, after a figpress-apps release) and by the
+pull-request previews in the repository's ci.yml.
 """
 
 import importlib.util
