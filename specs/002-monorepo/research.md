@@ -200,9 +200,13 @@ links the repository; a paper's published link points at the gallery's `globe/` 
 - **Decision**: figpress-apps keeps its rule (a fix for an old release goes on
   `versions/<tag>.x` and is released as `<tag>.N`) in the monorepo as
   `versions/figpress-apps/<tag>.x` with tags `figpress-apps/v<tag>.N`. The release workflow runs from
-  the tagged commit, so it works on those branches provided the workflow file exists there; a
-  backport branch made before the move predates the workflow, so the plan copies the current
-  `release.yml` onto each `versions/figpress-apps/*` branch in the import (one commit each).
+  the tagged commit, so a backport branch needs the workflow file. Only the dated branch does:
+  `versions/figpress-apps/v2026.11.01.x` is published to PyPI, so one pull request into it adds the
+  shared `release.yml`, a trimmed `ci.yml` (figpress-apps' Python, JS and smoke jobs without change
+  detection, so a backport pull request is tested) and the helpers `release.yml` calls
+  (`scripts/tag.py`, the package's `scripts/version.py` and `release.json`). The two old semver
+  branches (`v0.1.x`, `v0.2.x`, the figkit releases) were git-tag-only, never on PyPI: a tag on them
+  runs no workflow because they have none, and they stay as imported.
 - **Rationale**: papers pin exact versions; the fix path must survive the move.
 
 ## R13. What stays out
