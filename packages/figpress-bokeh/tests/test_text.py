@@ -4,29 +4,10 @@ from bokeh.plotting import figure
 
 from figpress_bokeh import dejavu
 from figpress_bokeh.figure import Figure, context
-from figpress_bokeh.text import SCRIPT, SUB, SUP, _vmetrics, layout, runs, text, width
+from figpress_bokeh.text import SCRIPT, SUB, SUP, _vmetrics, layout, text, width
 from figpress_bokeh.units import pt
 
 
-# The parser is figpress-plotly's (copied); these are its tests.
-def test_runs_follow_mathtext():
-    assert runs(r"Rate $\lambda_{\rm C}$") == [("Rate ", "text", None), ("λ", "math_italic", None),
-                                                ("C", "math_upright", "sub")]
-    assert runs(r"$x^2 - 1$") == [("x", "math_italic", None), ("2", "math_upright", "sup"),
-                                  (" − 1", "math_upright", None)]
-
-
-def test_a_script_on_the_text_before():
-    assert runs(r"km s$^{-1}$") == [("km s", "text", None), ("−1", "math_upright", "sup")]
-
-
-def test_unsupported_and_malformed_math_are_named():
-    with pytest.raises(ValueError, match=r"\\frac"):
-        runs(r"$\frac{1}{2}$")
-    with pytest.raises(ValueError, match="nested"):
-        runs(r"$x^{y^2}$")
-    with pytest.raises(ValueError, match="braces"):
-        runs(r"$x^{2$")
 
 
 def test_layout_places_runs_by_the_font():
