@@ -1,7 +1,8 @@
 # Changelog
 
 Releases are dated: `YYYY.MM.DD`, and `YYYY.MM.DD.N` for a bug-fix release of it (0.1.0 and 0.2.0
-predate this). The version does not say whether a release breaks things; the migration notes do.
+predate this). From 2026.12.10 the tags are `figpress-apps/vYYYY.MM.DD[.N]` in `nstarman/figpress`; the
+earlier ones are `vYYYY.MM.DD[.N]` in `nstarman/figpress-apps` (archived, still readable). The version does not say whether a release breaks things; the migration notes do.
 
 Every release has a section. Every breaking change has a migration note with three parts, so the
 `figpress-apps-upgrade` skill can apply it:
@@ -11,6 +12,26 @@ Every release has a section. Every breaking change has a migration note with thr
 - **Edit**: the exact change to make.
 
 A release with a breaking change that has no migration note is not tagged.
+
+## 2026.12.10 — 2026-12-10
+
+### Changed — migration
+
+- **What changed**: figpress-apps moved into the figpress repository (`packages/figpress-apps/` of
+  `nstarman/figpress`, with its full history) and is released from there: this and later releases are
+  tags of `nstarman/figpress` (`figpress-apps/vYYYY.MM.DD`), not of `nstarman/figpress-apps`. The
+  library, the data format, the command and the PyPI package are unchanged; the gallery is now at
+  <https://nstarkman.space/figpress/apps/> (the old address redirects).
+  **Find**: `grep -rn "nstarman/figpress-apps" pyproject.toml environment.yml requirements*.txt` (a
+  `figpress-apps==YYYY.MM.DD` pin from PyPI needs no change).
+  **Edit**: a git pin of this release or a later one is
+  `figpress-apps @ git+https://github.com/nstarman/figpress@figpress-apps/vYYYY.MM.DD#subdirectory=packages/figpress-apps`;
+  a git pin of an earlier release keeps working as it is.
+
+### Documentation
+
+- The upgrade skill reads both pin forms and finds the latest release in `nstarman/figpress`; the
+  gallery page and the project links on PyPI name the figpress repository.
 
 ## 2026.11.08 — 2026-11-08
 

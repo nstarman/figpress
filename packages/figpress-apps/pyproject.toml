@@ -15,6 +15,12 @@ dependencies = ["numpy>=1.24"]
 [project.optional-dependencies]
 notebook = ["anywidget>=0.11,<0.12"]
 
+[project.urls]
+Homepage = "https://nstarkman.space/figpress/"
+Repository = "https://github.com/nstarman/figpress"
+Documentation = "https://github.com/nstarman/figpress/tree/main/packages/figpress-apps#readme"
+Gallery = "https://nstarkman.space/figpress/apps/"
+
 [project.scripts]
 figpress-apps = "figpress_apps.cli:main"
 

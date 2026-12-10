@@ -21,8 +21,8 @@ Gallery: <https://nstarkman.space/figpress-apps/> (published from releases).
 Pin a release from [PyPI](https://pypi.org/project/figpress-apps/):
 
 ```bash
-uv add "figpress-apps==2026.10.28"
-uv add "figpress-apps[notebook]==2026.10.28"   # notebooks
+uv add "figpress-apps==2026.12.10"
+uv add "figpress-apps[notebook]==2026.12.10"   # notebooks
 ```
 
 figkit's releases (`v0.1.0`, `v0.2.0`) stay installable from their git tags.
