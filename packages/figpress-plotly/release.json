@@ -1,0 +1,4 @@
+{
+  "npm": true,
+  "test": "uv run pytest -q && node --test \"tests/*.test.mjs\""
+}
