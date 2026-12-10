@@ -2,8 +2,8 @@
 
 figpress-apps (formerly figkit; part of the figpress family) is a toolbox for webapps that are the
 interactive counterparts of scientific papers: a Python package that exports data, builds sites and
-runs JS tests, carrying a browser library of plain ES modules. Read `constitution.md` in this folder first (the family's own rules are in the root
-`.specify/memory/constitution.md`); it overrides everything here.
+runs JS tests, carrying a browser library of plain ES modules. Read the root `.specify/memory/constitution.md` first (Part I, the family's rules, and this package's own part,
+Part II); it overrides everything here.
 
 ## How work is done here
 

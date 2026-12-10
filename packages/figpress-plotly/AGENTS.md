@@ -2,7 +2,8 @@
 
 figpress-plotly makes a paper's figures in Plotly so that one definition gives the print figure
 (PDF) and a matching interactive web figure. Part of the figpress family. Read
-`constitution.md` in this folder first (the family's own rules are in the root `.specify/memory/constitution.md`); it overrides this file.
+the root `.specify/memory/constitution.md` first (Part I, the family's rules, and this package's own part, Part II);
+it overrides this file.
 
 ## Layout
 
@@ -18,7 +19,7 @@ examples/bands/             a port: matched within 1 pt to its matplotlib refere
 examples/native/            a new figure with a paper style, no reference
 scripts/version.py          tag → PyPI and npm versions; check / set
 tests/                      uv run pytest; node --test "tests/*.test.mjs"; uv run pytest -m smoke (browser)
-constitution.md, specs/     the package's principles and its Spec Kit features (Spec Kit itself is at the repository root)
+specs/                      this package's Spec Kit features (Spec Kit and the constitution are at the repository root)
 ```
 
 Checks: the bands example's PDF must pass `figpress-plotly compare` against `reference.pdf` within

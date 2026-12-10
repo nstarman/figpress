@@ -2,7 +2,7 @@
 
 figpress is the home of the figpress family (packages for the figures of scientific papers, in
 print and on the web): its website and the small `figpress` package on PyPI and npm. Read
-`.specify/memory/constitution.md` first; it overrides this file.
+the root `.specify/memory/constitution.md` first (Part I, the family's rules); it overrides this file.
 
 ## Layout
 

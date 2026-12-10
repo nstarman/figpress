@@ -62,3 +62,10 @@ gallery address, the old repositories' archived notices, the redirects) run with
   matrix on Node 20 and 22. History: 22 distinct commits across `main` and the three `versions/*`
   branches, identical subjects, authors and dates; 8 tags prefixed `figpress-apps/`. The gallery builds
   from `figpress-apps/v2026.11.08` into `apps/` (`index.html`, `globe/`, `globe.html`, no absolute paths).
+- 2026-12-10, stage 3 complete: `figpress-apps/v2026.12.10` released (PyPI 2026.12.10); the gallery is
+  live at `https://nstarkman.space/figpress/apps/` (index, `globe/`, `globe.html` return 200; the globe
+  loads, a drag moves it, the panels show 48.0 / 16.2 / 87.6 / 87.2 %); the old address still serves.
+  The release event's Pages run was rejected (the `github-pages` environment accepts only `main`), so
+  `pages.yml` runs on `main` when a Release run succeeds for a figpress-apps tag (#15).
+- 2026-12-10, stage 4 begun (this pull request): `site/build_redirect.py` (tested through Node against a
+  fake `location`), the merged constitution 2.0.0 (`scripts/check_constitution.py`), `family.json` links.
