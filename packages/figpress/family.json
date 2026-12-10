@@ -7,8 +7,8 @@
     {
       "name": "figpress-plotly",
       "purpose": "A paper's figures in Plotly: one definition gives the print figure the paper publishes and a matching interactive web figure that can do more.",
-      "repository": "https://github.com/nstarman/figpress-plotly",
-      "docs": "https://github.com/nstarman/figpress-plotly#readme",
+      "repository": "https://github.com/nstarman/figpress/tree/main/packages/figpress-plotly",
+      "docs": "https://github.com/nstarman/figpress/tree/main/packages/figpress-plotly#readme",
       "indexes": {
         "pypi": "figpress-plotly",
         "npm": "@nstarkman/figpress-plotly"
@@ -18,8 +18,8 @@
     {
       "name": "figpress-bokeh",
       "purpose": "A paper's figures in Bokeh: one definition gives the print figure the paper publishes and a matching interactive web figure, with panels placed exactly on the page.",
-      "repository": "https://github.com/nstarman/figpress-bokeh",
-      "docs": "https://github.com/nstarman/figpress-bokeh#readme",
+      "repository": "https://github.com/nstarman/figpress/tree/main/packages/figpress-bokeh",
+      "docs": "https://github.com/nstarman/figpress/tree/main/packages/figpress-bokeh#readme",
       "indexes": {
         "pypi": "figpress-bokeh"
       },
@@ -28,8 +28,8 @@
     {
       "name": "figpress-apps",
       "purpose": "Interactive apps that are the counterparts of a paper's figures, such as globes of viewing directions and linked sky panels, built from the paper's own data and published next to the PDF.",
-      "repository": "https://github.com/nstarman/figpress-apps",
-      "docs": "https://github.com/nstarman/figpress-apps#readme",
+      "repository": "https://github.com/nstarman/figpress/tree/main/packages/figpress-apps",
+      "docs": "https://github.com/nstarman/figpress/tree/main/packages/figpress-apps#readme",
       "indexes": {
         "pypi": "figpress-apps"
       },

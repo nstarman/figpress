@@ -61,5 +61,7 @@ Add `packages/<name>/` with its project metadata and `release.json`, and an entr
 
 Features go through Spec Kit: specify, plan, tasks, implement. Family-wide features are in `specs/`;
 a package's own specs are in `packages/<name>/specs/` with their numbers unchanged (run them with
-`SPECIFY_FEATURE_DIRECTORY=packages/<name>/specs/NNN-…`). The constitution holds the family's rules
-and, once the packages are imported, each package's principles.
+`SPECIFY_FEATURE_DIRECTORY=packages/<name>/specs/NNN-…`). The constitution
+(`.specify/memory/constitution.md`) has the family's rules in Part I and each package's principles in
+Part II; read Part I and the part of the package you are changing before a spec or a plan.
+`scripts/check_constitution.py` shows that the merge of the four constitutions lost no principle.

@@ -3,7 +3,8 @@
 figpress-bokeh makes a paper's figures in Bokeh so that one definition gives the print figure
 (PDF) and a matching interactive web figure. Part of the figpress family; the sibling of
 figpress-plotly (`../figpress-plotly`), whose design it follows. Read
-`constitution.md` in this folder first (the family's own rules are in the root `.specify/memory/constitution.md`); it overrides this file.
+the root `.specify/memory/constitution.md` first (Part I, the family's rules, and this package's own part, Part II);
+it overrides this file.
 
 ## Layout
 
@@ -17,7 +18,7 @@ src/figpress_bokeh/         the PyPI package (import figpress_bokeh as fb)
   compare.py cli.py           PDF vs reference, per panel; figpress-bokeh build | compare
 examples/bands/ grid/       ports matched within 1 pt to their matplotlib references (reference.py)
 tests/                      uv run --group dev pytest
-constitution.md, specs/     the package's principles and its Spec Kit features (Spec Kit itself is at the repository root)
+specs/                      this package's Spec Kit features (Spec Kit and the constitution are at the repository root)
 ```
 
 Checks: both examples' PDFs must pass `compare` against their `reference.pdf` within 1 pt

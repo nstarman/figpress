@@ -59,6 +59,6 @@ uv run playwright install chromium webkit && uv run pytest -m smoke --browser ch
 ```
 
 Design and requirements: [`specs/001-figkit-v0-1/`](specs/001-figkit-v0-1/) (written as figkit). Rules:
-[`constitution.md`](constitution.md).
+[`.specify/memory/constitution.md`](../../.specify/memory/constitution.md).
 
 License: MIT. The globe example's data: see [`examples/globe/SOURCE.md`](examples/globe/SOURCE.md).
