@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain (1 left: FR-012, the form of sharing)
+- [x] No [NEEDS CLARIFICATION] markers remain (FR-012 resolved by the maintainer on 2026-12-10)
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic where they can be (installs, examples, checks)
@@ -31,5 +31,5 @@
 
 ## Notes
 
-- FR-012 is the one decision that changes scope (a third published package or none) and needs the maintainer.
+- FR-012 was the one open decision (a third published package or none); the maintainer chose one source copied into each package.
 - The measured table corrects the description: the identical part is `fonts`, the parser and `compare`, not 400 lines.

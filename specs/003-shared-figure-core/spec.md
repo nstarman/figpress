@@ -162,12 +162,13 @@ open a pull request without asking anyone.
   they differ by design; the spec's plan records why.
 - **FR-010**: Each shared file MUST say in its header that it is shared and where its source is, and
   both `AGENTS.md` files and the root one MUST say how to change shared code.
-- **FR-011**: The family's constitution MUST be amended in the same pull request series if the chosen
-  form of sharing changes what Principle V ("no package requires another to be installed") allows.
-- **FR-012**: The sharing mechanism is **[NEEDS CLARIFICATION: which form? A) one source folder in
-  the repository that a script copies into each package, with a CI drift check (no new published
-  package); B) a new published shared package both depend on (a third PyPI project, and npm);
-  C) keep the two copies and only add a CI check that reports drift]**.
+- **FR-011**: The constitution's Principle V (no package requires another to be installed) MUST stay
+  true; the chosen form keeps it, so no amendment is expected, and the plan's constitution check says so.
+- **FR-012**: The shared pieces MUST live once in a single source folder of the repository; a script
+  copies them into each package, and CI fails when a copy differs from the source (decided by the
+  maintainer on 2026-12-10, over a third published package, which would add a name to release and pin
+  and amend Principle V, and over a drift report alone, which still leaves fixes made twice). Each
+  package therefore still installs alone, and no new PyPI or npm project is created.
 
 ### Key Entities
 
@@ -203,6 +204,6 @@ open a pull request without asking anyone.
 - figpress-apps and figpress (the home package) are unaffected and out of scope; no new figure
   features and no change to the family list are part of this feature.
 - The maintainer prefers the smallest mechanism that keeps each package installable alone (the
-  constitution's Principle V), which is why option A is the working default if no other is chosen.
+  constitution's Principle V), which is why the single source copied into each package was chosen (FR-012).
 - A uv workspace is deferred to the plan: it is a development convenience and needs the Python floors
   reconciled, not a requirement of the sharing.
