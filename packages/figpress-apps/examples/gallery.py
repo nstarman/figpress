@@ -34,7 +34,7 @@ PAGE = """<!doctype html>
 <body><main>
 <h1>figpress-apps gallery</h1>
 <p>Interactive counterparts of paper figures, built with
-<a href="https://github.com/nstarman/figpress-apps">figpress-apps</a> {version}.</p>
+<a href="https://github.com/nstarman/figpress/tree/main/packages/figpress-apps">figpress-apps</a> {version}.</p>
 {items}
 </main></body></html>
 """

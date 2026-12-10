@@ -2,12 +2,14 @@
 
 figpress-apps (formerly figkit; part of the figpress family) is a toolbox for webapps that are the
 interactive counterparts of scientific papers: a Python package that exports data, builds sites and
-runs JS tests, carrying a browser library of plain ES modules. Read `.specify/memory/constitution.md` first; it overrides everything here.
+runs JS tests, carrying a browser library of plain ES modules. Read `constitution.md` in this folder first (the family's own rules are in the root
+`.specify/memory/constitution.md`); it overrides everything here.
 
 ## How work is done here
 
-This repo uses [Spec Kit](https://github.com/github/spec-kit) v1.1.3 (`.specify/`, commands as
-`.claude/skills/speckit-*`). A feature goes `/speckit-specify` → `/speckit-plan` → `/speckit-tasks`
+This package is `packages/figpress-apps/` of the figpress monorepo, which uses [Spec Kit](https://github.com/github/spec-kit) v1.1.3 (`.specify/` and
+`.claude/skills/speckit-*` at the repository root; run a figpress-apps feature with
+`SPECIFY_FEATURE_DIRECTORY=packages/figpress-apps/specs/NNN-…`). A feature goes `/speckit-specify` → `/speckit-plan` → `/speckit-tasks`
 → `/speckit-implement`, in `specs/NNN-name/`. Small fixes that change no public API go straight to
 a pull request.
 
@@ -57,30 +59,31 @@ every released version that has the bug, and each gets its own `.N` — a pinned
 without anything newer. (`v0.1.0` and `v0.2.0`, with branches `versions/v0.1.x` and
 `versions/v0.2.x`, predate dates; a fix for them is `0.1.N` / `0.2.N` on those branches.)
 
-**A release, `vYYYY.MM.DD`, from `main`:**
+**A release, `figpress-apps/vYYYY.MM.DD`, from `main`:**
 
 1. In a pull request: set `__version__` to the date, and turn `## Unreleased` in `CHANGELOG.md`
    into `## YYYY.MM.DD — YYYY-MM-DD`. Every breaking change needs a migration note
    (**What changed**, **Find**, **Edit**); public-API changes update both skills.
 2. Squash-merge it (the only method `main` allows), then tag the merge commit:
-   `git tag -a vYYYY.MM.DD <sha> -m "figpress-apps YYYY.MM.DD" && git push origin vYYYY.MM.DD`.
-   No branch yet: `versions/vYYYY.MM.DD.x` is created the first time a fix needs it.
-3. The tag runs `release.yml`, which checks it equals `v` + `__version__`, tests, builds and
-   publishes to PyPI with trusted publishing (environment `pypi`; no token stored).
-4. `gh release create vYYYY.MM.DD --verify-tag` with the changelog section as notes; `gallery.yml`
-   deploys the examples to Pages.
+   `git tag -a figpress-apps/vYYYY.MM.DD <sha> -m "figpress-apps YYYY.MM.DD" && git push origin figpress-apps/vYYYY.MM.DD`.
+   No branch yet: `versions/figpress-apps/vYYYY.MM.DD.x` is created the first time a fix needs it.
+3. The tag runs the repository's shared `release.yml` (root `AGENTS.md`), which checks the tag against
+   `__version__` (`scripts/version.py`), runs this package's tests (`release.json`), builds and publishes
+   to PyPI with trusted publishing (environment `pypi`; no token stored).
+4. `gh release create figpress-apps/vYYYY.MM.DD --verify-tag` with the changelog section as notes; the
+   release event makes the repository's `pages.yml` rebuild the gallery at `/figpress/apps/`.
 
 **A bug fix, backported everywhere it applies:**
 
 1. Fix it on `main` first (pull request with a test that fails before the fix), and add the fix
    under `## Unreleased` → **Fixed**.
-2. List the released versions that have the bug: every `v*` tag whose code contains it (check with
+2. List the released versions that have the bug: every `figpress-apps/v*` tag whose code contains it (check with
    the new test, or by reading the code at the tag).
-3. For each, oldest to newest: create `versions/<tag>.x` from the tag if it doesn't exist
-   (`git branch versions/<tag>.x <tag> && git push origin versions/<tag>.x`), open a pull request
+3. For each, oldest to newest: create `versions/figpress-apps/<tag>.x` from the tag if it doesn't exist
+   (`git branch versions/figpress-apps/<tag>.x figpress-apps/<tag> && git push origin versions/figpress-apps/<tag>.x`), open a pull request
    into it that cherry-picks the fix (`git cherry-pick -x <sha>`), sets `__version__` to the next
    `.N` (or `0.Y.N` on the old semver branches) and adds a `## <version> — <date>` changelog section
-   with only that fix. Merge after CI passes, tag `v<version>` on the merged commit, push, and
+   with only that fix. Merge after CI passes, tag `figpress-apps/v<version>` on the merged commit, push, and
    `gh release create`.
 4. Record the bug-fix releases in `main`'s `CHANGELOG.md` too, so its history is complete.
 
@@ -94,3 +97,8 @@ Every pull request gets a live preview of the gallery on Cloudflare Pages (proje
 branch `pr-<number>`), posted as a sticky comment by the `preview` job in `tests.yml`. It needs the
 repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and skips without them. The
 one check to require in branch protection is **CI Pass**.
+
+**Before the move to the figpress monorepo** (2026-12), releases were tagged `vYYYY.MM.DD` in
+`nstarman/figpress-apps`, now archived but readable; the monorepo has copies of those tags as
+`figpress-apps/v…` and of the backport branches as `versions/figpress-apps/…`. A backport branch carries
+the shared `release.yml`, so a tag on it releases as above.

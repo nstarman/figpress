@@ -187,9 +187,133 @@ jobs:
           name: figpress-bokeh-smoke
           path: packages/figpress-bokeh/build/smoke/
 
+  figpress-apps-python:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress-apps')
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: packages/figpress-apps
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --all-extras
+      - run: uv run pytest
+      - name: Versions agree
+        run: python3 scripts/version.py check
+
+  figpress-apps-js:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress-apps')
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["20", "22"]
+    defaults:
+      run:
+        working-directory: packages/figpress-apps
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: uv sync
+      - run: uv run python tests/make_fixtures.py
+      - run: node --test js-tests/*.test.js
+
+  figpress-apps-smoke:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.packages), 'figpress-apps')
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    defaults:
+      run:
+        working-directory: packages/figpress-apps
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run playwright install --with-deps ${{ matrix.browser }}
+      - run: uv run pytest -m smoke --browser ${{ matrix.browser }} -rP  # -rP: show the measured frame rate
+
+  # A live preview of the gallery for every pull request that changes figpress-apps, so a change can
+  # be looked at, not imagined. GitHub Pages serves one deployment (the released gallery, at
+  # /figpress/apps/), so previews go to Cloudflare Pages. Setup, once:
+  #
+  #   1. Cloudflare -> My Profile -> API Tokens -> Create Custom Token, with one permission:
+  #      Account / Cloudflare Pages / Edit.
+  #   2. This repo -> Settings -> Secrets and variables -> Actions:
+  #        CLOUDFLARE_API_TOKEN    the token from step 1
+  #        CLOUDFLARE_ACCOUNT_ID   the ID in the Cloudflare dashboard's right-hand sidebar
+  #
+  # The Pages project ("figpress-apps") is created by the job if missing. Until the secrets exist, and
+  # for pull requests from forks (which cannot read secrets), the job passes without deploying.
+  figpress-apps-preview:
+    if: github.event_name == 'pull_request' && contains(fromJSON(needs.changes.outputs.packages), 'figpress-apps')
+    needs: [changes, figpress-apps-python, figpress-apps-js, figpress-apps-smoke]  # only a tested build gets a URL
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+    steps:
+      - id: guard
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare secrets are not set: see the comments above this job in ci.yml." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.guard.outputs.ready == 'true'
+        uses: actions/checkout@v7
+      - if: steps.guard.outputs.ready == 'true'
+        uses: astral-sh/setup-uv@v6
+      - if: steps.guard.outputs.ready == 'true'
+        name: Build the gallery
+        working-directory: packages/figpress-apps
+        run: uv sync && uv run python examples/gallery.py site
+      - if: steps.guard.outputs.ready == 'true'
+        name: Ensure the Pages project exists
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create figpress-apps --production-branch=main
+        continue-on-error: true  # "already exists" is the normal case
+      - if: steps.guard.outputs.ready == 'true'
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy packages/figpress-apps/site --project-name=figpress-apps --branch=pr-${{ github.event.number }}
+      - if: steps.guard.outputs.ready == 'true'
+        uses: marocchino/sticky-pull-request-comment@v3
+        with:
+          header: figpress-apps-preview
+          message: |
+            **Preview of the figpress-apps gallery:** ${{ steps.deploy.outputs.deployment-alias-url || format('https://pr-{0}.figpress-apps.pages.dev', github.event.number) }}
+
+            The gallery with this branch's figpress-apps; the link always shows the latest push.
+            This build (`${{ github.event.pull_request.head.sha }}`): ${{ steps.deploy.outputs.deployment-url }}
+
   ci:
     if: always()
-    needs: [changes, repo, figpress, figpress-plotly, figpress-plotly-smoke, figpress-bokeh, figpress-bokeh-smoke]
+    needs: [changes, repo, figpress, figpress-plotly, figpress-plotly-smoke, figpress-bokeh, figpress-bokeh-smoke,
+            figpress-apps-python, figpress-apps-js, figpress-apps-smoke, figpress-apps-preview]
     runs-on: ubuntu-latest
     steps:
       - name: Every job that was needed passed (a skipped job was not needed)

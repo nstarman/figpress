@@ -6,8 +6,9 @@ description: Upgrade a figpress-apps webapp (or a paper repository's webapps) to
 # Upgrading a figpress-apps webapp
 
 figpress-apps webapps are pinned to one figpress-apps version: a PyPI release (`figpress-apps==YYYY.MM.DD`)
-or a git tag of `nstarman/figpress-apps`. Versions are dates, `vYYYY.MM.DD`, with bug-fix releases
-`vYYYY.MM.DD.N`; a bug-fix release of the pinned version never needs migration notes. Before
+or a git tag. Versions are dates (`YYYY.MM.DD`), with bug-fix releases `YYYY.MM.DD.N`; releases made from
+the figpress monorepo are tagged `figpress-apps/vYYYY.MM.DD` in `nstarman/figpress` (folder
+`packages/figpress-apps`), earlier ones `vYYYY.MM.DD` in `nstarman/figpress-apps` (archived, still readable); a bug-fix release of the pinned version never needs migration notes. Before
 2026.10.28 the package was **figkit** (tags `v0.1.0`, `v0.2.0`): see "Coming from figkit" below. Every built page
 records it, and every breaking change in figpress-apps ships a **migration note** saying exactly how to
 update an app. This skill applies those notes; it never guesses.
@@ -17,11 +18,12 @@ update an app. This skill applies those notes; it never guesses.
 - **Built against**: the page's `<meta name="figpress-apps-version" content="…">` (in a built
   `index.html` or single-file page), or `"figpress_apps"` in a dataset's `data/<name>/manifest.json`.
   A figkit build has `figkit-version` and `"figkit"` instead.
-- **Pinned**: `figpress-apps==YYYY.MM.DD` or `figpress-apps @ git+https://github.com/nstarman/figpress-apps@vYYYY.MM.DD`
-  in the repo's `pyproject.toml` (or `environment.yml` / requirements file); for a figkit app,
+- **Pinned**: `figpress-apps==YYYY.MM.DD`, or `figpress-apps @ git+https://github.com/nstarman/figpress-apps@vYYYY.MM.DD`
+  (older releases), or `figpress-apps @ git+https://github.com/nstarman/figpress@figpress-apps/vYYYY.MM.DD#subdirectory=packages/figpress-apps`
+  (monorepo releases) in the repo's `pyproject.toml` (or `environment.yml` / requirements file); for a figkit app,
   `figkit @ git+https://github.com/nstarman/figkit@v0.X.Y`.
 - **Target**: what the user asked for; otherwise the latest release
-  (`gh release list -R nstarman/figpress-apps --limit 1`, or PyPI).
+  (`gh release list -R nstarman/figpress --limit 100 --json tagName --jq '[.[]|select(.tagName|startswith("figpress-apps/"))][0].tagName'`, or PyPI).
 
 If the versions are equal, report that and stop. If the sources disagree (e.g. a stale build next
 to a newer pin), the **pin** is what the code runs against: upgrade from the pinned version and
@@ -34,7 +36,7 @@ recipe). These are the numbers that must be unchanged afterwards.
 
 ## 2. Read the migration notes
 
-Change the pin to the target (keep its form: `==YYYY.MM.DD` from PyPI, or `git+https://…@vX`) and
+Change the pin to the target (keep its form: `==YYYY.MM.DD` from PyPI, or a `git+https://…` pin; a pin to an older git tag moves to the monorepo form above when the target is a monorepo release) and
 install it; check that the resolver reports the intended version. Then read the installed
 changelog, which includes every earlier release:
 
