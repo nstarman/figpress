@@ -32,7 +32,8 @@ dev = ["pytest>=8", "playwright>=1.48", "matplotlib>=3.9"]
 
 [project.urls]
 Homepage = "https://nstarkman.space/figpress/"
-Repository = "https://github.com/nstarman/figpress-bokeh"
+Repository = "https://github.com/nstarman/figpress"
+Documentation = "https://github.com/nstarman/figpress/tree/main/packages/figpress-bokeh#readme"
 
 [tool.hatch.version]
 path = "src/figpress_bokeh/__init__.py"
