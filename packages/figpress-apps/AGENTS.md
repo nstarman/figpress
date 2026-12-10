@@ -71,7 +71,8 @@ without anything newer. (`v0.1.0` and `v0.2.0`, with branches `versions/v0.1.x` 
    `__version__` (`scripts/version.py`), runs this package's tests (`release.json`), builds and publishes
    to PyPI with trusted publishing (environment `pypi`; no token stored).
 4. `gh release create figpress-apps/vYYYY.MM.DD --verify-tag` with the changelog section as notes; the
-   release event makes the repository's `pages.yml` rebuild the gallery at `/figpress/apps/`.
+   successful release run makes the repository's `pages.yml` rebuild the gallery at
+   `/figpress/apps/` (it runs on `main`: the `github-pages` environment rejects deployments from a tag).
 
 **A bug fix, backported everywhere it applies:**
 
