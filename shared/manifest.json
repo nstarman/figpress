@@ -1,0 +1,25 @@
+{
+  "shared": [
+    {
+      "source": "shared/fonts_core.py",
+      "copies": {
+        "figpress-plotly": "src/figpress_plotly/_fonts_core.py",
+        "figpress-bokeh": "src/figpress_bokeh/_fonts_core.py"
+      }
+    },
+    {
+      "source": "shared/tests/_core.py",
+      "copies": {
+        "figpress-plotly": "tests/_core.py",
+        "figpress-bokeh": "tests/_core.py"
+      }
+    },
+    {
+      "source": "shared/tests/test_fonts_core.py",
+      "copies": {
+        "figpress-plotly": "tests/test_shared_fonts_core.py",
+        "figpress-bokeh": "tests/test_shared_fonts_core.py"
+      }
+    }
+  ]
+}

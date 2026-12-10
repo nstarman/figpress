@@ -25,15 +25,15 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 
 ## Phase 1: Setup
 
-- [ ] T001 Record the "before" in `specs/003-shared-figure-core/baseline.md`: each package's test counts (`uv --directory packages/<p> run pytest -q`; plotly also `node --test`), and the Python and Node versions used
-- [ ] T002 Build every example of both packages with the **released** versions (`figpress-plotly` and `figpress-bokeh` from PyPI, `uvx --from <name>==<version>`) into a scratch folder outside the repository, one PDF each, and list the files and versions in `baseline.md`; these are the references for SC-003
+- [x] T001 Record the "before" in `specs/003-shared-figure-core/baseline.md`: each package's test counts (`uv --directory packages/<p> run pytest -q`; plotly also `node --test`), and the Python and Node versions used
+- [x] T002 Build every example of both packages with the **released** versions (`figpress-plotly` and `figpress-bokeh` from PyPI, `uvx --from <name>==<version>`) into a scratch folder outside the repository, one PDF each, and list the files and versions in `baseline.md`; these are the references for SC-003
 
 ## Phase 2: Foundational (the sync script)
 
 **Blocks every user story.**
 
-- [ ] T003 Write `tests/test_sync_shared.py` first: a temporary repository with a manifest, one source and two packages; `write` creates each copy with the first line `# Generated from shared/<source> by scripts/sync_shared.py; edit the source, not this file.` followed by the source unchanged; running twice gives identical bytes; `--check` exits 0 when current; exits 1 and prints `drift: <copy> differs from <source>` per differing or missing copy; exits 2 with a message on stderr for each rule in `data-model.md` (missing source, copy path outside its package, two entries writing one path, package folder missing)
-- [ ] T004 Create `shared/manifest.json` as `{"shared": []}` and implement `scripts/sync_shared.py` (standard library only) so T003 passes; `python3 scripts/sync_shared.py --check` exits 0 on the empty manifest
+- [x] T003 Write `tests/test_sync_shared.py` first: a temporary repository with a manifest, one source and two packages; `write` creates each copy with the first line `# Generated from shared/<source> by scripts/sync_shared.py; edit the source, not this file.` followed by the source unchanged; running twice gives identical bytes; `--check` exits 0 when current; exits 1 and prints `drift: <copy> differs from <source>` per differing or missing copy; exits 2 with a message on stderr for each rule in `data-model.md` (missing source, copy path outside its package, two entries writing one path, package folder missing)
+- [x] T004 Create `shared/manifest.json` as `{"shared": []}` and implement `scripts/sync_shared.py` (standard library only) so T003 passes; `python3 scripts/sync_shared.py --check` exits 0 on the empty manifest
 
 **Checkpoint**: the script exists and is tested; nothing is shared yet.
 
@@ -45,12 +45,12 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 
 ### Fonts (one pull request)
 
-- [ ] T005 [US1] Write `shared/tests/test_fonts_core.py` from the two packages' `tests/test_fonts.py`, with the family names as a parameter (`fp` and `fb` both exercised); it fails until T006
-- [ ] T006 [US1] Create `shared/fonts_core.py` from `packages/figpress-plotly/src/figpress_plotly/fonts.py`: `Fonts`, `b64`, `_metrics`, `dejavu`, with the family names taken as a parameter instead of the module's `FAMILY` constant (research R1)
-- [ ] T007 [US1] Add the source and its test to `shared/manifest.json` (copies `src/figpress_plotly/_fonts_core.py`, `src/figpress_bokeh/_fonts_core.py`, `tests/test_shared_fonts_core.py` in each), run `python3 scripts/sync_shared.py`
-- [ ] T008 [P] [US1] Edit `packages/figpress-plotly/src/figpress_plotly/fonts.py` to keep `FAMILY` (`fp-*`) and re-export from `._fonts_core`; every existing import of `fonts` keeps working
-- [ ] T009 [P] [US1] Edit `packages/figpress-bokeh/src/figpress_bokeh/fonts.py` the same way with `FAMILY` (`fb-*`), and delete its "Copied from … at f6d48b2" note
-- [ ] T010 [US1] Remove from both packages' `tests/test_fonts.py` what `shared/tests/test_fonts_core.py` now covers; run both suites, counts as in `baseline.md` plus the copied tests
+- [x] T005 [US1] Write `shared/tests/test_fonts_core.py` from the two packages' `tests/test_fonts.py`, with the family names as a parameter (`fp` and `fb` both exercised); it fails until T006
+- [x] T006 [US1] Create `shared/fonts_core.py` from `packages/figpress-plotly/src/figpress_plotly/fonts.py`: `Fonts`, `b64`, `_metrics`, `dejavu`, with the family names taken as a parameter instead of the module's `FAMILY` constant (research R1)
+- [x] T007 [US1] Add the source and its test to `shared/manifest.json` (copies `src/figpress_plotly/_fonts_core.py`, `src/figpress_bokeh/_fonts_core.py`, `tests/test_shared_fonts_core.py` in each), run `python3 scripts/sync_shared.py`
+- [x] T008 [P] [US1] Edit `packages/figpress-plotly/src/figpress_plotly/fonts.py` to keep `FAMILY` (`fp-*`) and re-export from `._fonts_core`; every existing import of `fonts` keeps working
+- [x] T009 [P] [US1] Edit `packages/figpress-bokeh/src/figpress_bokeh/fonts.py` the same way with `FAMILY` (`fb-*`), and delete its "Copied from … at f6d48b2" note
+- [x] T010 [US1] Remove from both packages' `tests/test_fonts.py` what `shared/tests/test_fonts_core.py` now covers; run both suites, counts as in `baseline.md` plus the copied tests
 
 ### The maths parser (one pull request)
 
