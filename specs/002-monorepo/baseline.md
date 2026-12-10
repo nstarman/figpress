@@ -56,3 +56,9 @@ gallery address, the old repositories' archived notices, the redirects) run with
   new folders the suites match the baseline exactly: figpress-plotly 54 Python + 15 JS, figpress-bokeh
   56 Python + 7 JS (smoke: 15 and 13, run by CI on Ubuntu, all passing, with each example built in
   under 30 s). History: 7 + 3 commits, identical subjects, authors and dates; tags prefixed.
+- 2026-12-10, stage 3 (PR #11): figpress-apps imported with history. From `packages/figpress-apps` its
+  suites match the baseline: 78 Python (86 with the 8 new `scripts/version.py` tests) and 30 JS; its 25
+  smoke tests pass in CI on chromium, firefox and webkit, the Python matrix on 3.11 and 3.13 and the JS
+  matrix on Node 20 and 22. History: 22 distinct commits across `main` and the three `versions/*`
+  branches, identical subjects, authors and dates; 8 tags prefixed `figpress-apps/`. The gallery builds
+  from `figpress-apps/v2026.11.08` into `apps/` (`index.html`, `globe/`, `globe.html`, no absolute paths).
