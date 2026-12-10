@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE = "@nstarkman/"
 HOME = "figpress"  # the package that holds the list
-# Members whose folders are not in this repository yet (specs/002-monorepo/tasks.md): each name is
-# removed when its package is imported (T020, T028), and the set is then empty.
-PENDING = {"figpress-apps"}
+# Members whose folders are not in this repository yet (specs/002-monorepo/tasks.md): each name was
+# removed when its package was imported (T020, T028); every package is here now, so the set is empty.
+PENDING = set()
 
 
 def problems(root: Path = ROOT, pending=PENDING) -> list[str]:

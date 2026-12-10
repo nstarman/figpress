@@ -1,0 +1,7 @@
+{
+  "name": "figpress-apps",
+  "private": true,
+  "description": "Test-only: lets `node --test` resolve bare figpress-apps/… imports (no dependencies, no build).",
+  "type": "module",
+  "exports": { "./*": "./src/figpress_apps/js/*" }
+}

@@ -1,0 +1,4 @@
+{
+  "npm": false,
+  "test": "uv sync --all-extras && uv run pytest && uv run python tests/make_fixtures.py && node --test js-tests/*.test.js"
+}

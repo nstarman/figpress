@@ -1,7 +1,9 @@
 name: Website
 
-# Builds the family's website from packages/figpress/family.json and deploys it to GitHub Pages.
-# (The gallery joins it under /apps/ when figpress-apps is imported: specs/002-monorepo/tasks.md T031.)
+# Builds the family's website (packages/figpress/family.json) and, under /apps/, the gallery of the
+# latest figpress-apps release, and deploys both to GitHub Pages: nstarkman.space/figpress/ and
+# nstarkman.space/figpress/apps/ (site/build_pages.py). A figpress-apps release rebuilds it, because
+# the gallery shows the released package.
 on:
   push:
     branches: [main]
@@ -9,6 +11,8 @@ on:
       - "site/**"
       - "packages/figpress/family.json"
       - ".github/workflows/pages.yml"
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -22,14 +26,18 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'figpress-apps/')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the gallery is built from the latest figpress-apps tag
       - uses: actions/configure-pages@v6
-      - run: python3 site/build_site.py _site
+      - uses: astral-sh/setup-uv@v6
+      - run: python3 site/build_pages.py _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
