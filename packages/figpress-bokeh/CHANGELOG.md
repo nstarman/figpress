@@ -1,9 +1,16 @@
 # Changelog
 
-Versions are dates: `vYYYY.MM.DD` (PyPI `YYYY.MM.DD`), and `vYYYY.MM.DD.N` for another release the
-same day.
+Versions are dates: tag `figpress-bokeh/vYYYY.MM.DD` (PyPI `YYYY.MM.DD`), and
+`figpress-bokeh/vYYYY.MM.DD.N` for another release the same day. (Before 2026.12.10 the tag had no
+`figpress-bokeh/` prefix.)
 
 ## Unreleased
+
+## 2026.12.10
+
+The package moved into the figpress repository (`packages/figpress-bokeh/`), with its history, and is
+released from there. Its project links now name that repository. No change to what the package does
+or to its install command.
 
 ## 2026.11.24
 
