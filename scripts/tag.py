@@ -1,4 +1,6 @@
-"""A release tag names one package and one version: `<package>/vYYYY.MM.DD[.N]` (N = 2, 3, ...).
+"""A release tag names one package and one version: `<package>/vYYYY.MM.DD[.N]` (N = 1, 2, ...; each
+package's own scripts/version.py says where its numbering starts: 2 for a second release on the same
+day, 1 for figpress-apps' bug-fix releases).
 
     python3 scripts/tag.py figpress-bokeh/v2026.12.15      prints package=figpress-bokeh and tag=v2026.12.15
 
@@ -27,8 +29,8 @@ def parse(tag: str, packages: Path = ROOT / "packages") -> tuple[str, str]:
         date(int(y), int(mo), int(d))
     except ValueError:
         raise ValueError(f"{tag!r}: {y}.{mo}.{d} is not a date") from None
-    if n is not None and int(n) < 2:
-        raise ValueError(f"{tag!r}: a same-day release number starts at 2")
+    if n is not None and int(n) < 1:
+        raise ValueError(f"{tag!r}: a follow-up release number starts at 1")
     if not (packages / name).is_dir():
         raise ValueError(f"{tag!r}: there is no package {name!r} (no folder packages/{name})")
     return name, version

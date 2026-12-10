@@ -23,8 +23,8 @@ def versions(tag: str) -> dict[str, str]:
     if not m:
         raise ValueError(f"{tag!r} is not a release tag vYYYY.MM.DD or vYYYY.MM.DD.N")
     year, month, day, n = m.groups()
-    if n is not None and int(n) < 2:
-        raise ValueError(f"{tag!r}: a same-day release number starts at 2")
+    if n is not None and int(n) < 1:
+        raise ValueError(f"{tag!r}: a bug-fix release number starts at 1")
     return {"pypi": f"{year}.{month}.{day}" + (f".{int(n)}" if n else "")}
 
 

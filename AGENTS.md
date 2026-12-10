@@ -41,7 +41,7 @@ CI runs a package's jobs only when its folder (or `scripts/`, `.github/`) change
 ## Releasing a package
 
 A release tag names the package and the version: `<package>/vYYYY.MM.DD[.N]` (N = 2, 3, … for
-another release the same day), for example `figpress/v2026.12.15`. The tag publishes only that
+another release the same day; figpress-apps' bug-fix releases are N = 1, 2, …), for example `figpress/v2026.12.15`. The tag publishes only that
 package, to PyPI and (if `release.json` says `"npm": true`) npm, with trusted publishing and no
 stored token. `release.yml` resolves the package from the tag (`scripts/tag.py`), checks the tag
 against the package's version, runs its tests (`release.json`'s `test`), builds, then publishes; a tag
