@@ -62,3 +62,4 @@ Design and requirements: [`specs/001-figkit-v0-1/`](specs/001-figkit-v0-1/) (wri
 [`.specify/memory/constitution.md`](../../.specify/memory/constitution.md).
 
 License: MIT. The globe example's data: see [`examples/globe/SOURCE.md`](examples/globe/SOURCE.md).
+
