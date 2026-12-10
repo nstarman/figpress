@@ -88,7 +88,7 @@ the baseline counts; each package's first monorepo release publishes only itself
 - [X] T024 [US1] Verify: each package's tests from its folder give the counts in `baseline.md`; the history comparison from T018–T019 holds in the merged repository; CI is green
 - [X] T025 [US1] (#8, `307868c`; the four prefixed tags pushed, no release run started) Open the import pull request; merge with a **merge commit** (the only use of one besides T028; `figpress` allows it today); delete the scratch remotes
 - [X] T026 [M] [US2] (done 2026-12-10; on PyPI through each project's own Publishing settings, not the pending-publisher form, which is only for projects that do not exist yet) The maintainer registers trusted publishers (contracts/releases.md): PyPI `figpress-plotly` and `figpress-bokeh` for `nstarman/figpress`, `release.yml`, environment `pypi`; npm `@nstarkman/figpress-plotly` for `nstarman/figpress`, `release.yml`, environment `npm` with **Allow `npm publish`** ticked
-- [ ] T027 [US2] Release `figpress-bokeh` and `figpress-plotly` from the monorepo (a version-bump pull request each, a dry run, then the tag with the maintainer's yes): each appears on its index, only it, and the package page links the monorepo; the npm publisher for figpress-plotly validates
+- [x] T027 [US2] Release `figpress-bokeh` and `figpress-plotly` from the monorepo (a version-bump pull request each, a dry run, then the tag with the maintainer's yes): each appears on its index, only it, and the package page links the monorepo; the npm publisher for figpress-plotly validates
 
 **Checkpoint**: three packages released from `nstarman/figpress`; trusted publishing proven for PyPI and npm
 
@@ -107,8 +107,8 @@ backport dry run works from a `versions/figpress-apps/*` branch; its release pub
 - [X] T031 [US3] Extend `pages.yml`: check out the latest `figpress-apps/v*` tag, build the gallery with `examples/gallery.py` into `_site/apps/`; trigger also when a `Release` run for a `figpress-apps/v*` tag succeeds (`workflow_run`; a `release` trigger was tried first and rejected by the environment's main-only rule); update the gallery page's own links (`gallery.py`) to the monorepo; confirm locally that `_site/apps/globe/` and `_site/apps/globe.html` exist
 - [X] T032 [US3] (#13, `d61c6de`: the branch's CI passes on the full matrix and the dry run built; first backport tag will be `figpress-apps/v2026.11.01.2`) The backport branches: `versions/figpress-apps/v0.1.x` and `v0.2.x` are the old semver figkit releases, git tags only and never on PyPI, so they get nothing (a tag on them runs no workflow); `versions/figpress-apps/v2026.11.01.x` is dated and published to PyPI, so one pull request into it adds the shared `release.yml`, a trimmed `ci.yml` (the figpress-apps Python, JS and smoke jobs, no change detection), `scripts/tag.py`, `scripts/version.py` and `release.json`; that pull request's CI shows the old code still tests green in the monorepo, and a dry run of `release.yml` on the branch proves a backport can be checked and built without publishing
 - [ ] T033 [M] [US2] (PyPI publisher registered 2026-12-10; the Cloudflare secrets are still to set, by the maintainer: `gh secret set CLOUDFLARE_API_TOKEN --repo nstarman/figpress`, the same for `CLOUDFLARE_ACCOUNT_ID`; the preview job passes without them) The maintainer registers the PyPI trusted publisher for `figpress-apps` (`nstarman/figpress`, `release.yml`, `pypi`) and sets the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in `nstarman/figpress`
-- [ ] T034 [US2] Release `figpress-apps` from the monorepo (version-bump pull request with the changelog's `## YYYY.MM.DD`, dry run, tag with the maintainer's yes); `pages.yml` deploys the gallery
-- [ ] T035 [US3] In a browser, open `https://nstarkman.space/figpress/apps/` and `…/globe/`: the globe loads, rotates and the linked panels respond; run `scripts/check_inventory.py` for the rows that now apply
+- [x] T034 [US2] Release `figpress-apps` from the monorepo (version-bump pull request with the changelog's `## YYYY.MM.DD`, dry run, tag with the maintainer's yes); `pages.yml` deploys the gallery
+- [x] T035 [US3] In a browser, open `https://nstarkman.space/figpress/apps/` and `…/globe/`: the globe loads, rotates and the linked panels respond; run `scripts/check_inventory.py` for the rows that now apply
 
 **Checkpoint**: all four packages live and released from `nstarman/figpress`; the old gallery still serves
 
@@ -120,17 +120,17 @@ backport dry run works from a `versions/figpress-apps/*` branch; its release pub
 monorepo, and the old repositories are archived.
 
 - [X] T036 [P] [US3] `redirect/index.html` and `redirect/404.html` (a `<meta http-equiv="refresh">` plus a script that keeps path, query and hash and maps `/figpress-apps/…` to `/figpress/apps/…`), with a test that feeds sample paths (`/figpress-apps/`, `/figpress-apps/globe/`, `/figpress-apps/globe.html?x=1#y`) through the mapping
-- [ ] T037 [US3] In `nstarman/figpress-apps` (the first write to an old repository): a pull request that makes `gallery.yml` deploy `redirect/` instead of the gallery; run it with `workflow_dispatch`; check the old address redirects
-- [ ] T038 [P] [US3] Pull requests to the three old repositories replacing their READMEs with a notice ("moved to `packages/<name>` in nstarman/figpress"), keeping the old text below it
+- [x] T037 [US3] In `nstarman/figpress-apps` (the first write to an old repository): a pull request that makes `gallery.yml` deploy `redirect/` instead of the gallery; run it with `workflow_dispatch`; check the old address redirects
+- [x] T038 [P] [US3] Pull requests to the three old repositories replacing their READMEs with a notice ("moved to `packages/<name>` in nstarman/figpress"), keeping the old text below it
 - [X] T039 [P] [US5] (`scripts/check_constitution.py`: every principle of the four originals is in the merge; three family principles are amended on purpose, listed in `AMENDED`) Root `.specify/memory/constitution.md` **2.0.0**: Part I the family's rules (the four existing principles amended for the monorepo and prefixed tags), Part II each package's principles verbatim (plotly I–VI, bokeh I–VI, apps I–VII); `scripts/check_constitution.py` (run once) lists every `###` principle heading of the four originals and fails if one is missing from the merged text
 - [X] T040 [US5] Merge the constitution (T039) and finish the root `AGENTS.md` (T014); per package a note on running a feature with `SPECIFY_FEATURE_DIRECTORY=packages/<name>/specs/NNN-…`
-- [ ] T041 [P] [US3] Pull request to `nstarman/skills`: the two figpress-apps entries in `.claude-plugin/marketplace.json` and `registry/figpress-apps-upgrade.json` → repository `nstarman/figpress`, path `packages/figpress-apps/skills/<name>`, ref `figpress-apps/v<T034's version>`, homepage links likewise
-- [ ] T042 [P] [US3] Pull request to `nstarman/nstarman.github.io`: `config/skills.json` `href` and `from` for the two figpress-apps skills
-- [ ] T043 [P] [US3] Pull request to `nstarman/syw-site`: the README link and the CI comment that name `nstarman/figpress-apps`
+- [x] T041 [P] [US3] Pull request to `nstarman/skills`: the two figpress-apps entries in `.claude-plugin/marketplace.json` and `registry/figpress-apps-upgrade.json` → repository `nstarman/figpress`, path `packages/figpress-apps/skills/<name>`, ref `figpress-apps/v<T034's version>`, homepage links likewise
+- [x] T042 [P] [US3] Pull request to `nstarman/nstarman.github.io`: `config/skills.json` `href` and `from` for the two figpress-apps skills
+- [x] T043 [P] [US3] Pull request to `nstarman/syw-site`: the README link and the CI comment that name `nstarman/figpress-apps`
 - [X] T044 [US3] (the three packages' project links changed with their 2026.12.10 releases; `family.json` now links each member's folder) Metadata: each package's `Repository`, `Homepage` and docs links and the `family.json` entries point at `https://github.com/nstarman/figpress` (`…/tree/main/packages/<name>`); they reach the indexes with each package's next release
-- [ ] T045 [US3] Run the full `scripts/check_inventory.py --install`; every row passes; record it in `specs/002-monorepo/baseline.md`
-- [ ] T046 [M] [US3] The maintainer says yes, then each of `nstarman/figpress-plotly`, `figpress-bokeh` and `figpress-apps` is archived (`gh api -X PATCH repos/nstarman/<name> -F archived=true`), **not deleted** (the maintainer agreed on 2026-12-09: figpress-apps hosts the gallery redirect, and published pages and pins link to all three); afterwards check that the old gallery address still redirects (an archived repository keeps serving its last Pages deployment; if it does not, the redirect moves to the fallback in the plan's risks)
-- [ ] T047 [US5] Set `nstarman/figpress` to squash-merge only (`allow_merge_commit=false`, `allow_rebase_merge=false`), as its constitution says; update its description and topics
+- [x] T045 [US3] Run the full `scripts/check_inventory.py --install`; every row passes; record it in `specs/002-monorepo/baseline.md`
+- [x] T046 [M] [US3] The maintainer says yes, then each of `nstarman/figpress-plotly`, `figpress-bokeh` and `figpress-apps` is archived (`gh api -X PATCH repos/nstarman/<name> -F archived=true`), **not deleted** (the maintainer agreed on 2026-12-09: figpress-apps hosts the gallery redirect, and published pages and pins link to all three); afterwards check that the old gallery address still redirects (an archived repository keeps serving its last Pages deployment; if it does not, the redirect moves to the fallback in the plan's risks)
+- [x] T047 [US5] Set `nstarman/figpress` to squash-merge only (`allow_merge_commit=false`, `allow_rebase_merge=false`), as its constitution says; update its description and topics
 
 **Checkpoint**: one repository; old addresses redirect; old repositories archived
 
@@ -138,9 +138,9 @@ monorepo, and the old repositories are archived.
 
 ## Phase 6: Polish
 
-- [ ] T048 [P] Run `quickstart.md` end to end and fix what it finds
-- [ ] T049 [P] Remove the scratch clones and remotes; delete the three local clones only if the maintainer asks (the archived repositories are the record)
-- [ ] T050 Tick every task, record the outcome in `specs/002-monorepo/baseline.md`, and note in `CHANGELOG.md` of each package the repository move
+- [x] T048 [P] Run `quickstart.md` end to end and fix what it finds
+- [x] T049 [P] Remove the scratch clones and remotes; delete the three local clones only if the maintainer asks (the archived repositories are the record)
+- [x] T050 Tick every task, record the outcome in `specs/002-monorepo/baseline.md`, and note in `CHANGELOG.md` of each package the repository move
 
 ---
 

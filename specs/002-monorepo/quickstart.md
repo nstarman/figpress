@@ -42,15 +42,16 @@ python3 scripts/check_inventory.py            # contracts/compatibility.md again
 curl -sIL https://nstarkman.space/figpress-apps/globe/ | grep -iE "^(HTTP|location)"
 ```
 
-Expected: every row passes; the old gallery path ends on `https://nstarkman.space/figpress/apps/globe/`
-with status 200. In a browser, open the paper's link and the globe loads and responds.
+Expected: every row passes; the old gallery path answers 200 with a page that redirects (a meta refresh and
+a script, so `curl` stops there) to `https://nstarkman.space/figpress/apps/globe/`. In a browser, open the paper's link and the globe loads and responds.
 
 ## One list, one constitution (US4, US5)
 
 ```bash
-python3 -m unittest discover -s packages/figpress/tests -k family -v   # list matches packages/*
+python3 scripts/check_family.py                 # family.json matches packages/*
+python3 -m unittest tests.test_family          # the same check as a test
 python3 scripts/check_links.py                 # relative links in every specs/ folder resolve
 ```
 
 Add a folder `packages/figpress-demo/` with a `pyproject.toml` and no list entry: the first
-command fails and names it. Delete the folder again.
+check fails and names it ("packages/figpress-demo is not in family.json"). Delete the folder again.
