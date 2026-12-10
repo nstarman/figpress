@@ -32,7 +32,8 @@ dev = ["pytest>=8", "playwright>=1.48", "matplotlib>=3.9", "numpy>=2"]
 
 [project.urls]
 Homepage = "https://nstarkman.space/figpress/"
-Repository = "https://github.com/nstarman/figpress-plotly"
+Repository = "https://github.com/nstarman/figpress"
+Documentation = "https://github.com/nstarman/figpress/tree/main/packages/figpress-plotly#readme"
 
 [tool.hatch.version]
 path = "src/figpress_plotly/__init__.py"
