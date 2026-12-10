@@ -1,11 +1,22 @@
 # Changelog
 
-Versions are dates: `vYYYY.MM.DD` (PyPI `YYYY.MM.DD`, npm `YYYYMMDD.0.0`), and `vYYYY.MM.DD.N` for
-another release the same day.
+Versions are dates: tag `figpress-plotly/vYYYY.MM.DD` (PyPI `YYYY.MM.DD`, npm `YYYYMMDD.0.0`), and
+`figpress-plotly/vYYYY.MM.DD.N` for another release the same day. (Before 2026.12.10 the tags had no
+`figpress-plotly/` prefix.)
 
 ## Unreleased
 
+## 2026.12.10
+
+The package moved into the figpress repository (`packages/figpress-plotly/`), with its history, and is
+released from there. Its project links now name that repository, and so does its npm package.
+No change to what the package does or to its install commands.
+
+## 2026.10.29.2
+
 - numpy is a runtime dependency (it was imported but not declared, so a clean install failed).
+
+## 2026.10.29
 
 The library (feature 002): a paper's figure as one `build(target)`.
 
