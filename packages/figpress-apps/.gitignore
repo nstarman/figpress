@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+site/
+node_modules/
+.DS_Store
+js-tests/fixtures/
+build/
+.pytest_cache/
