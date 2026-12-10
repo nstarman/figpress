@@ -69,3 +69,12 @@ gallery address, the old repositories' archived notices, the redirects) run with
   `pages.yml` runs on `main` when a Release run succeeds for a figpress-apps tag (#15).
 - 2026-12-10, stage 4 begun (this pull request): `site/build_redirect.py` (tested through Node against a
   fake `location`), the merged constitution 2.0.0 (`scripts/check_constitution.py`), `family.json` links.
+- 2026-12-10, stage 4 complete: PRs merged in figpress (#16), skills (#54, pins the monorepo tag; a
+  registry entry may carry `tagPrefix`), nstarman.github.io (#554, by the weekly refresh workflow), syw-site (#45)
+  and the three old repositories (README notices; figpress-apps also the redirect, deployed by hand). The old
+  gallery address answers 200 with the redirect page; an unknown path under it serves `404.html`, which
+  redirects. `scripts/check_inventory.py --stage after --install`: every row passes. figpress-plotly,
+  figpress-bokeh and figpress-apps were archived (not deleted) with the maintainer's yes; figpress is
+  squash-merge only with branches deleted on merge. The quickstart was run from a fresh clone; three of its
+  lines were wrong (the family check, the redirect's expected `curl` output, the demo-folder message) and
+  are fixed. Open: the Cloudflare secrets (the maintainer's step; previews pass without them).
