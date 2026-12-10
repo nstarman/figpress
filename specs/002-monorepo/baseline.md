@@ -77,4 +77,4 @@ gallery address, the old repositories' archived notices, the redirects) run with
   figpress-bokeh and figpress-apps were archived (not deleted) with the maintainer's yes; figpress is
   squash-merge only with branches deleted on merge. The quickstart was run from a fresh clone; three of its
   lines were wrong (the family check, the redirect's expected `curl` output, the demo-folder message) and
-  are fixed. Open: the Cloudflare secrets (the maintainer's step; previews pass without them).
+  are fixed. The Cloudflare secrets were set by the maintainer on 2026-12-10 and checked with a throwaway pull request: the preview job deployed and its URLs answered 200.
