@@ -19,9 +19,10 @@ _spec.loader.exec_module(version)
 def test_the_tag_maps_to_the_pypi_version():
     assert version.versions("v2026.12.15") == {"pypi": "2026.12.15"}
     assert version.versions("v2026.12.15.2") == {"pypi": "2026.12.15.2"}
+    assert version.versions("v2026.11.01.1") == {"pypi": "2026.11.01.1"}  # bug-fix releases start at .1
 
 
-@pytest.mark.parametrize("bad", ["2026.12.15", "v2026.12", "v2026.12.15.1", "v2026.12.15.x", "figpress-apps/v2026.12.15"])
+@pytest.mark.parametrize("bad", ["2026.12.15", "v2026.12", "v2026.12.15.0", "v2026.12.15.x", "figpress-apps/v2026.12.15"])
 def test_other_tags_are_refused(bad):
     with pytest.raises(ValueError):
         version.versions(bad)

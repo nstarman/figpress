@@ -5,12 +5,14 @@
 | Thing | Name | Example |
 |---|---|---|
 | Release tag | `<package>/vYYYY.MM.DD` | `figpress-bokeh/v2026.12.15` |
-| Same-day follow-up | `<package>/vYYYY.MM.DD.N`, N = 2, 3, … | `figpress-apps/v2026.12.15.2` |
+| Same-day follow-up | `<package>/vYYYY.MM.DD.N`, N = 2, 3, … (figpress-apps' bug-fix releases, which backports use, start at N = 1) | `figpress-apps/v2026.12.15.2`, `figpress-apps/v2026.11.01.1` |
 | Backport branch | `versions/<package>/<tag>.x` where `<tag>` is `vYYYY.MM.DD` or `v0.1` | `versions/figpress-apps/v2026.11.01.x` |
 | Imported old tag | the old tag under the prefix | `v2026.11.01` becomes `figpress-apps/v2026.11.01` |
 
 `<package>` is the name of a folder in `packages/`. Versions on the indexes are unchanged:
 PyPI `YYYY.MM.DD[.N]` (PyPI shows it with leading zeros dropped), npm `YYYYMMDD.0.N`.
+
+`scripts/tag.py` accepts N from 1; each package's own `scripts/version.py` enforces where its numbering starts (2 for a second release on the same day in figpress, figpress-plotly and figpress-bokeh; 1 for figpress-apps).
 
 A tag that matches `*/v*` but whose prefix is not a package folder does nothing and says so in the
 run. A tag without a prefix (`v2026.12.01`) matches nothing: the old bare tags stay as history.
