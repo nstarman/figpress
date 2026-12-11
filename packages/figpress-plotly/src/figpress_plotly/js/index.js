@@ -1,7 +1,7 @@
 // figpress-plotly: a paper's figures in Plotly, in print and on the web. The web runtime, shared by
 // every figure: it loads the paper's fonts, draws the print layout scaled to its container, keeps
 // what the reader changed across redraws, and wires the interactions the figure declares.
-// https://github.com/nstarman/figpress-plotly · https://nstarkman.space/figpress/
+// https://github.com/nstarman/figpress/tree/main/packages/figpress-plotly · https://nstarkman.space/figpress/
 export const version = "20261210.0.2";
 export const status = "early development";
 

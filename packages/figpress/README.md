@@ -6,12 +6,12 @@ the web as interactive ones.
 The family's website, **<https://nstarkman.space/figpress/>**, lists every member with what it is
 for and how to install it. The members today:
 
-- **[figpress-plotly](https://github.com/nstarman/figpress-plotly)**: a paper's figures in Plotly.
+- **[figpress-plotly](https://github.com/nstarman/figpress/tree/main/packages/figpress-plotly)**: a paper's figures in Plotly.
   One definition gives the print figure the paper publishes and a matching interactive web figure
   that can do more.
-- **[figpress-bokeh](https://github.com/nstarman/figpress-bokeh)**: a paper's figures in Bokeh,
+- **[figpress-bokeh](https://github.com/nstarman/figpress/tree/main/packages/figpress-bokeh)**: a paper's figures in Bokeh,
   with the same one-definition approach, and several panels placed exactly on one page.
-- **[figpress-apps](https://github.com/nstarman/figpress-apps)**: interactive apps that are the
+- **[figpress-apps](https://github.com/nstarman/figpress/tree/main/packages/figpress-apps)**: interactive apps that are the
   counterparts of a paper's figures, built from the paper's own data and published next to the
   PDF. Formerly figkit.
 

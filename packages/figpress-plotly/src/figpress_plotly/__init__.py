@@ -2,7 +2,7 @@
 
 In early development. A figure is one ``build(target)`` that gives both the print PDF the paper
 publishes and a matching interactive web figure. Follow it at
-https://github.com/nstarman/figpress-plotly and the figpress family at https://nstarkman.space/figpress/.
+https://github.com/nstarman/figpress/tree/main/packages/figpress-plotly and the figpress family at https://nstarkman.space/figpress/.
 """
 
 from .compare import compare

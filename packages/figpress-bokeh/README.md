@@ -5,7 +5,7 @@ publishes (a PDF) and a matching interactive web figure, with hover values, lege
 light and dark themes. The web figure never disagrees with the paper.
 
 Part of the [figpress](https://nstarkman.space/figpress/) family, next to
-[figpress-plotly](https://github.com/nstarman/figpress-plotly). In early development: the API may
+[figpress-plotly](https://github.com/nstarman/figpress/tree/main/packages/figpress-plotly). In early development: the API may
 still change between releases.
 
 ```bash
