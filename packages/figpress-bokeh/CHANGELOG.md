@@ -6,6 +6,8 @@ Versions are dates: tag `figpress-bokeh/vYYYY.MM.DD` (PyPI `YYYY.MM.DD`), and
 
 ## Unreleased
 
+No change for users. The fonts, the maths parser and `compare` now come from the repository's shared source (`shared/`), copied into the package at build time.
+
 ## 2026.12.10
 
 The package moved into the figpress repository (`packages/figpress-bokeh/`), with its history, and is
