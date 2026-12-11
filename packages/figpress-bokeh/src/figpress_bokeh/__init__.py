@@ -18,4 +18,4 @@ from .units import dash, font, pt
 __all__ = ("Entry", "Figure", "Fonts", "Panels", "Style", "__version__", "axis_label", "compare", "context", "dash",
            "dejavu", "figure", "font", "legend", "panels", "pt", "tex", "text", "ticklabels", "width")
 
-__version__ = "2026.12.10"
+__version__ = "2026.12.10.2"
