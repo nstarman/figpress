@@ -44,3 +44,12 @@ uvx --python 3.12 --with matplotlib --from figpress-bokeh==2026.12.10 figpress-b
   and `compare` against each package's reference.pdf prints the same report as the released 2026.12.10.
   One documented change: plotly's `compare` now raises `ValueError` for different panel counts
   instead of returning a failed NaN element.
+- 2026-12-10, T024–T028 (verification, all three pieces in): the four examples built from the code on
+  main match the released 2026.12.10 PDFs within 0.01 pt (25, 18, 25 and 30 elements, all +0.00), and
+  `compare` against each package's reference.pdf prints the same report as the released package
+  (26, 26 and 31 lines). Wheels built with `uv build --wheel` install alone into a clean 3.11
+  (figpress-plotly) and 3.12 (figpress-bokeh) environment; `pip` lists only that package, the wheel holds
+  `_fonts_core.py`, `_mathtext.py` and `_compare_core.py`, and the bands example draws from it (the
+  example's own matplotlib added). `npm pack` file list of @nstarkman/figpress-plotly equals the
+  released 20261210.0.0 (LICENSE, README.md, package.json, js/index.js). Suites on main: figpress-plotly
+  66 passed + 15 smoke + 15 `node --test`; figpress-bokeh 67 passed + 13 smoke.
