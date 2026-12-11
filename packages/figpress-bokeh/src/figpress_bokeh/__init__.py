@@ -2,7 +2,7 @@
 
 In early development. A figure is one ``build(target)`` that gives both the print PDF the paper
 publishes and a matching interactive web figure. Follow it at
-https://github.com/nstarman/figpress-bokeh and the figpress family at https://nstarkman.space/figpress/.
+https://github.com/nstarman/figpress/tree/main/packages/figpress-bokeh and the figpress family at https://nstarkman.space/figpress/.
 """
 
 from .axes import axis_label, ticklabels
