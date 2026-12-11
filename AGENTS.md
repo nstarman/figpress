@@ -38,6 +38,22 @@ cd packages/figpress-apps && uv run pytest && uv run python tests/make_fixtures.
 CI runs a package's jobs only when its folder (or `scripts/`, `.github/`) changes
 (`scripts/changed.py`), plus the repository checks every time; `ci` is the single result.
 
+## Shared code
+
+`shared/` holds the code that figpress-plotly and figpress-bokeh both use: the fonts (`fonts_core.py`),
+the maths parser (`mathtext.py`) and the PDF comparison (`compare_core.py`), with their tests under
+`shared/tests/`. Each package still ships its own copy, so neither needs the other to install or run.
+
+- `shared/manifest.json` lists each source and where it is copied in each package.
+- `python3 scripts/sync_shared.py` writes the copies; `--check` fails if one differs from its source.
+  Each copy starts with a line naming its source.
+- Edit the source under `shared/`, run the script, and commit the source and the copies together. Never
+  edit a copy: CI and the release workflow fail on drift.
+- To share another piece, move it to `shared/`, add its entry (and its test) to the manifest, run the
+  script, and replace each package's code with a short module that imports the copy.
+- A change under `shared/` runs both packages' CI jobs and no others. To release it, bump and tag each
+  package that holds a copy.
+
 ## Releasing a package
 
 A release tag names the package and the version: `<package>/vYYYY.MM.DD[.N]` (N = 2, 3, … for

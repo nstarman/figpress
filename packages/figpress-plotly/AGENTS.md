@@ -27,6 +27,12 @@ Checks: the bands example's PDF must pass `figpress-plotly compare` against `ref
 (`tests/smoke/test_overlay.py`). Regenerate `reference.pdf` only when the reference itself changes
 (`uv run python examples/bands/reference.py`).
 
+## Shared code
+
+`src/figpress_plotly/_fonts_core.py`, `_mathtext.py` and `_compare_core.py`, and `tests/test_shared_*.py` with
+`tests/_core.py`, are generated from `shared/` at the repository root by `scripts/sync_shared.py`. Edit
+the source there, never these files; the root `AGENTS.md` ("Shared code") says how.
+
 ## Releasing
 
 Versions are dates. A tag `figpress-plotly/vYYYY.MM.DD` (or `figpress-plotly/vYYYY.MM.DD.N`, N = 2, 3, … for another
