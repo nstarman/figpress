@@ -50,6 +50,14 @@ links the repository; a paper's published link points at the gallery's `globe/` 
   ranges, so figpress-apps' 3.11 support (tested in CI) would stop being locked; the packages share
   no dependency to unify. A workspace earns its place when a shared package (feature 003) exists.
 - **Alternatives**: a workspace now (forces 3.12 for all, no benefit yet).
+- **Revisited 2026-12-10, after feature 003: still no workspace.** Feature 003 shared the code as
+  copies of `shared/` (no shared package), so the condition above never came true. A trial on a
+  clone gave one lock for `requires-python >=3.12` only: figpress-plotly (3.11 floor) and figpress-apps
+  (tested on 3.11 in CI) could no longer be run or locked on 3.11 ("`requires-python` declarations do not
+  permit this version"); the merged lock was 1,579 lines against 1,462 for the three separate ones;
+  `uv --directory packages/<name> run` installs only that member; and `uv build` writes to the root
+  `dist/`, not `packages/<name>/dist/` that `release.yml` reads. Reopen it only if a package that others
+  depend on is published, or if every package's floor reaches 3.12.
 
 ## R3. History
 
