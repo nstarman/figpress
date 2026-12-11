@@ -112,6 +112,16 @@ class SyncSharedTest(unittest.TestCase):
             code = sync.main(["--check"], root=ROOT)
         self.assertEqual((code, out.getvalue()), (0, ""))
 
+    def test_no_shared_code_is_pasted_a_second_time(self):
+        """SC-007: what the manifest shares is defined only in its copies, never again in a package."""
+        shared_defs = ("def runs(", "class FontsBase", "def _frame(", "def _metrics(", "def dejavu_files(")
+        copies = {t for t, _, _ in sync.plan(ROOT)[0]}
+        for path in (ROOT / "packages").glob("*/src/*/*.py"):
+            rel = path.relative_to(ROOT)
+            text = path.read_text(encoding="utf-8")
+            if rel not in copies:
+                self.assertFalse([d for d in shared_defs if d in text], f"{rel} defines shared code itself")
+
 
 if __name__ == "__main__":
     unittest.main()

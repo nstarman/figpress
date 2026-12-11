@@ -34,6 +34,20 @@
         "figpress-plotly": "tests/test_shared_mathtext.py",
         "figpress-bokeh": "tests/test_shared_mathtext.py"
       }
+    },
+    {
+      "source": "shared/compare_core.py",
+      "copies": {
+        "figpress-plotly": "src/figpress_plotly/_compare_core.py",
+        "figpress-bokeh": "src/figpress_bokeh/_compare_core.py"
+      }
+    },
+    {
+      "source": "shared/tests/test_compare_core.py",
+      "copies": {
+        "figpress-plotly": "tests/test_shared_compare_core.py",
+        "figpress-bokeh": "tests/test_shared_compare_core.py"
+      }
     }
   ]
 }

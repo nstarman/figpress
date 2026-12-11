@@ -30,4 +30,5 @@ def test_the_plot_area_follows_the_margins(native):
     path, fig = native
     frame = _lines(_render(pdfium.PdfDocument(str(path))[0]))
     left, top, right, bottom = 38, 6, 242 - 8, 170 - 28  # the style's margins
-    assert frame == pytest.approx({"left": left, "top": top, "right": right, "bottom": bottom}, abs=0.6)
+    assert frame["x"] == pytest.approx([left, right], abs=0.6)
+    assert frame["y"] == pytest.approx([top, bottom], abs=0.6)
