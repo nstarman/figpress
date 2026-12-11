@@ -98,4 +98,4 @@ def _math(toks, i, end, upright, script, out):
         while i < end and toks[i] in ("_", "^"):
             if script is not None:
                 raise ValueError("nested scripts are not supported")
-            i = _atom(toks, i + 1, upright, "sub" if toks[i] == "_" else "sup", out)
+            i = _atom(toks, i + 1, upright, "sub" if toks[i] == "_" else "sup", out) 
