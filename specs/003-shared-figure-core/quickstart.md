@@ -20,17 +20,20 @@ Append a space to `packages/figpress-bokeh/src/figpress_bokeh/_mathtext.py`:
 
 ## Nothing changed for users (US2, SC-003, SC-004)
 
+Build each package's examples from the released wheel and from this branch, then compare the pairs:
+
 ```bash
-# previous release vs this branch, every example, both packages
-uvx --from figpress-plotly==<previous> figpress-plotly example -o /tmp/before.pdf   # see each package's README for the example command
-uv --directory packages/figpress-plotly run figpress-plotly example -o /tmp/after.pdf
-uv --directory packages/figpress-plotly run figpress-plotly compare /tmp/after.pdf /tmp/before.pdf   # nothing moved
-uv build --directory packages/figpress-bokeh && python3 -m venv /tmp/v && /tmp/v/bin/pip install packages/figpress-bokeh/dist/*.whl && /tmp/v/bin/python -c "import figpress_bokeh"
+# released: uvx --python 3.12 --with matplotlib --from figpress-plotly==<previous> figpress-plotly build figure.py:bands --out before/ --target pdf
+# branch:   uv --directory packages/figpress-plotly run --with matplotlib figpress-plotly build figure.py:bands --out after/ --target pdf
+uv --directory packages/figpress-plotly run figpress-plotly compare after/bands.pdf before/bands.pdf --tol 0.01   # all within 0.01 pt
+uv build --wheel --directory packages/figpress-bokeh && uv venv --python 3.12 /tmp/v && uv pip install --python /tmp/v/bin/python packages/figpress-bokeh/dist/*.whl && /tmp/v/bin/python -c "import figpress_bokeh"
 ```
+
+(`build` runs from an example's folder, `packages/<package>/examples/<name>/`.)
 
 ## CI and releases (US3, SC-005, SC-006)
 
 `python3 scripts/changed.py origin/main HEAD` on a branch that edits only `shared/mathtext.py` prints
 `packages=["figpress-bokeh","figpress-plotly"]`; on one that edits only a figpress-bokeh file, only that
-package. `gh workflow run release.yml -f package=figpress-bokeh -f ref=<branch> -f publish=false` passes
+package. `gh workflow run release.yml --ref <branch> -f package=figpress-bokeh` (a hand run publishes nothing) passes
 its drift check and builds.

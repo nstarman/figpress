@@ -60,3 +60,9 @@ uvx --python 3.12 --with matplotlib --from figpress-bokeh==2026.12.10 figpress-b
   naming that file. Both PRs were closed and their branches deleted. The release workflow's dry run
   (`workflow_dispatch`, nothing published) passed for figpress-plotly and figpress-bokeh with the drift
   check in `resolve`.
+- 2026-12-10, T036–T040 (done): constitution 2.0.1; both packages released as 2026.12.10.2 from main after
+  version-bump PRs and dry runs (tags `figpress-plotly/v2026.12.10.2` and `figpress-bokeh/v2026.12.10.2`,
+  each pushed on the maintainer's yes). PyPI has both; figpress-plotly's npm is 20261210.0.2. Both install from
+  PyPI into a clean environment. The quickstart ran from a fresh clone: the check, one fix reaching both
+  copies, drift named and repaired, and `changed.py` selecting the two dependants or one all behave as
+  written; its example and dry-run commands were corrected. Spec 003 is complete.
