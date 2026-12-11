@@ -100,7 +100,7 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 - [x] T030 [US3] Implement the rule in `scripts/changed.py` (read `shared/manifest.json`; a `shared/` path is not "everything")
 - [x] T031 [US3] In `.github/workflows/ci.yml` make the `repo` job run `python3 scripts/sync_shared.py --check` and `python3 -m unittest tests.test_sync_shared`; a `shared/` change also reaches both dependants through `changes`
 - [x] T032 [US3] In `.github/workflows/release.yml` run `python3 scripts/sync_shared.py --check` in the `resolve` job before building, so a tag on a tree with drift fails before any publish
-- [ ] T033 [US3] On a scratch pull request that edits only `shared/mathtext.py` and one that appends a space to a copy: both dependants' jobs run and the second fails naming the file; run the release workflow's dry run (`publish=false`) for both packages on the branch; close the scratch pull requests
+- [x] T033 [US3] On a scratch pull request that edits only `shared/mathtext.py` and one that appends a space to a copy: both dependants' jobs run and the second fails naming the file; run the release workflow's dry run (`publish=false`) for both packages on the branch; close the scratch pull requests
 
 ## Phase 6: User Story 4 - A contributor can tell what is shared (Priority: P3)
 

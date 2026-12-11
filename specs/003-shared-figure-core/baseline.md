@@ -53,3 +53,10 @@ uvx --python 3.12 --with matplotlib --from figpress-bokeh==2026.12.10 figpress-b
   example's own matplotlib added). `npm pack` file list of @nstarkman/figpress-plotly equals the
   released 20261210.0.0 (LICENSE, README.md, package.json, js/index.js). Suites on main: figpress-plotly
   66 passed + 15 smoke + 15 `node --test`; figpress-bokeh 67 passed + 13 smoke.
+- 2026-12-10, T029–T033 (CI and release): `changed.py` selects only figpress-plotly and figpress-bokeh
+  for a `shared/` path. Scratch PR editing only `shared/mathtext.py`: both dependants' jobs ran, figpress,
+  figpress-apps and the site were skipped, and the `repo` job failed naming both drifted copies. Scratch
+  PR appending a space to figpress-plotly's `_mathtext.py`: only figpress-plotly ran and `repo` failed
+  naming that file. Both PRs were closed and their branches deleted. The release workflow's dry run
+  (`workflow_dispatch`, nothing published) passed for figpress-plotly and figpress-bokeh with the drift
+  check in `resolve`.
