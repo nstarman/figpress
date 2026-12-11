@@ -108,8 +108,8 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 
 **Independent Test**: from a clean clone, the documentation alone is enough to change a shared piece.
 
-- [ ] T034 [P] [US4] Add a "Shared code" section to `AGENTS.md` at the root (what is under `shared/`, `scripts/sync_shared.py` and `--check`, edit the source never the copy, add a piece by manifest entry plus test) and short pointers in `packages/figpress-plotly/AGENTS.md` and `packages/figpress-bokeh/AGENTS.md`
-- [ ] T035 [US4] Check that each generated copy's first line names its source (the script's test already requires it) and that `README.md` of each package does not describe the copies as separate code
+- [x] T034 [P] [US4] Add a "Shared code" section to `AGENTS.md` at the root (what is under `shared/`, `scripts/sync_shared.py` and `--check`, edit the source never the copy, add a piece by manifest entry plus test) and short pointers in `packages/figpress-plotly/AGENTS.md` and `packages/figpress-bokeh/AGENTS.md`
+- [x] T035 [US4] Check that each generated copy's first line names its source (the script's test already requires it) and that `README.md` of each package does not describe the copies as separate code
 
 ## Phase 7: Polish
 

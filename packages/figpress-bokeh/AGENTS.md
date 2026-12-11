@@ -24,6 +24,12 @@ specs/                      this package's Spec Kit features (Spec Kit and the c
 Checks: both examples' PDFs must pass `compare` against their `reference.pdf` within 1 pt
 (`tests/test_example.py`). Regenerate a reference only when the reference itself changes.
 
+## Shared code
+
+`src/figpress_bokeh/_fonts_core.py`, `_mathtext.py` and `_compare_core.py`, and `tests/test_shared_*.py` with
+`tests/_core.py`, are generated from `shared/` at the repository root by `scripts/sync_shared.py`. Edit
+the source there, never these files; the root `AGENTS.md` ("Shared code") says how.
+
 ## Releasing
 
 Versions are dates. A tag `figpress-bokeh/vYYYY.MM.DD` (or `figpress-bokeh/vYYYY.MM.DD.N`, N = 2, 3, … for another
