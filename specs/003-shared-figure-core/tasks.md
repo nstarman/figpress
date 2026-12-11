@@ -115,9 +115,9 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 
 - [x] T036 Amend the constitution to 2.0.1 (PATCH): reword figpress-bokeh's rule "copied … until both packages work" to say the shared pieces live under `shared/` and units and the theme stay per package; update the version note, add the principle to `AMENDED` in `scripts/check_constitution.py`, run `tests/test_constitution.py`
 - [x] T037 [P] Add a line to `CHANGELOG.md` of each package: no change for users; fonts, the maths parser and `compare` now come from the repository's shared source
-- [ ] T038 [M] Release both packages: a version-bump pull request each, a dry run, and the tags `figpress-plotly/v…` and `figpress-bokeh/v…` with the maintainer's explicit yes for each push
-- [ ] T039 Run `quickstart.md` end to end from a fresh clone and fix what it finds
-- [ ] T040 Tick every task, record the outcome in `baseline.md`, delete the scratch folders, and update the memory note
+- [x] T038 [M] Release both packages: a version-bump pull request each, a dry run, and the tags `figpress-plotly/v…` and `figpress-bokeh/v…` with the maintainer's explicit yes for each push
+- [x] T039 Run `quickstart.md` end to end from a fresh clone and fix what it finds
+- [x] T040 Tick every task, record the outcome in `baseline.md`, delete the scratch folders, and update the memory note
 
 ## Dependencies & Execution Order
 
