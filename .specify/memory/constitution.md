@@ -86,9 +86,11 @@ changes a statement; they apply to that package's folder, and Part I wins where 
   principle, MINOR for adding or materially expanding one, PATCH for wording. They apply to Part II
   as to Part I.
 
-**Version**: 2.0.0 | **Ratified**: 2026-10-28 | **Last Amended**: 2026-12-10
+**Version**: 2.0.1 | **Ratified**: 2026-10-28 | **Last Amended**: 2026-12-10
 (2.0.0: the family becomes one repository and the packages' constitutions are merged into Part II. Before the
-merge: figpress 1.0.1, figpress-plotly 1.0.1, figpress-bokeh 1.0.0, figpress-apps 2.1.0.)
+merge: figpress 1.0.1, figpress-plotly 1.0.1, figpress-bokeh 1.0.0, figpress-apps 2.1.0. 2.0.1: the rule that
+figpress-bokeh copies figpress-plotly's code is reworded, because the pieces both packages use now live under
+`shared/`.)
 
 # Part II. figpress-plotly
 
@@ -213,9 +215,14 @@ place of Plotly.
 
 ### Rules specific to figpress-bokeh
 
-- Code that figpress-plotly already has and that does not depend on Plotly (PDF comparison, fonts,
-  units, mathematics in the paper's fonts, the theme logic) is copied, with its source noted, until
-  both packages work; extracting a shared package is decided then, not before.
+- Code that figpress-plotly and figpress-bokeh both need and that depends on neither library (PDF
+  comparison, fonts, mathematics in the paper's fonts) lives once under `shared/` and is copied into each
+  package by `scripts/sync_shared.py`, which CI and the release workflow check; it is edited there, never in
+  a copy. Units and the theme logic stay in each package, because they differ by design. No shared package
+  is published.
+
+*Amended in 2.0.1: this rule said the code was copied until both packages worked, with the choice of a
+shared package left open; the choice is made (specs/003-shared-figure-core).*
 
 # Part II. figpress-apps
 
