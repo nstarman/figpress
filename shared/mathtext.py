@@ -98,3 +98,4 @@ def _math(toks, i, end, upright, script, out):
             if script is not None:
                 raise ValueError("nested scripts are not supported")
             i = _atom(toks, i + 1, upright, "sub" if toks[i] == "_" else "sup", out)
+# scratch edit, not for merge
