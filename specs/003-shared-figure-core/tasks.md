@@ -82,11 +82,11 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 
 **Independent Test**: every example's PDF from the branch, compared with the released one, has no element moved; a clean environment installs and draws.
 
-- [ ] T024 [US2] Build every example of both packages from the branch into a second scratch folder and run each package's `compare` on each pair against T002's references: every element within 0.01 pt (identical expected); record the table in `baseline.md`
-- [ ] T025 [US2] A one-frame parity check on figpress-plotly: the same pairs' `compare` output (element names and values) is byte-identical between the released and the branch's `compare` on the two real example PDFs
-- [ ] T026 [P] [US2] `uv build` each package, install the wheel alone into a fresh virtual environment (3.11 for figpress-plotly, 3.12 for figpress-bokeh), `python -c "import figpress_plotly"` / `figpress_bokeh`, and draw the example; confirm `pip show` lists no other figpress package (SC-004)
-- [ ] T027 [P] [US2] Confirm the npm package of figpress-plotly is unchanged: `npm pack --dry-run` file list equals the released one (`packages/figpress-plotly/package.json`)
-- [ ] T028 [US2] Run both packages' full suites, including `node --test` and the smoke tests in CI, and record the counts against `baseline.md`
+- [x] T024 [US2] Build every example of both packages from the branch into a second scratch folder and run each package's `compare` on each pair against T002's references: every element within 0.01 pt (identical expected); record the table in `baseline.md`
+- [x] T025 [US2] A one-frame parity check on figpress-plotly: the same pairs' `compare` output (element names and values) is byte-identical between the released and the branch's `compare` on the two real example PDFs
+- [x] T026 [P] [US2] `uv build` each package, install the wheel alone into a fresh virtual environment (3.11 for figpress-plotly, 3.12 for figpress-bokeh), `python -c "import figpress_plotly"` / `figpress_bokeh`, and draw the example; confirm `pip show` lists no other figpress package (SC-004)
+- [x] T027 [P] [US2] Confirm the npm package of figpress-plotly is unchanged: `npm pack --dry-run` file list equals the released one (`packages/figpress-plotly/package.json`)
+- [x] T028 [US2] Run both packages' full suites, including `node --test` and the smoke tests in CI, and record the counts against `baseline.md`
 
 **Checkpoint**: safe to release.
 
