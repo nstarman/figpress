@@ -6,6 +6,8 @@ Versions are dates: tag `figpress-plotly/vYYYY.MM.DD` (PyPI `YYYY.MM.DD`, npm `Y
 
 ## Unreleased
 
+## 2026.12.10.2
+
 No change for users. The fonts, the maths parser and `compare` now come from the repository's shared source (`shared/`), copied into the package at build time.
 
 `compare` now raises `ValueError` for a figure whose panel count differs from the reference (it used to report a failed element); a one-frame figure is measured as before.
