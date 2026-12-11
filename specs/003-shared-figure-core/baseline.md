@@ -36,3 +36,11 @@ uvx --python 3.12 --with matplotlib --from figpress-bokeh==2026.12.10 figpress-b
   packages' `text.py`) is `shared/mathtext.py`, with 4 shared tests (the cases of both packages,
   once). figpress-plotly 62 passed, figpress-bokeh 64 passed. The four examples built from the branch
   match the released PDFs within 0.01 pt again (25, 18, 25 and 30 elements, all +0.00).
+- 2026-12-10, T017–T023: the comparison (`compare` with its frame finder, 1 shared source) is
+  `shared/compare_core.py` with 9 shared tests; each package's `compare.py` is a thin module (bokeh
+  passes `share=0.2`, plotly keeps 0.5). figpress-plotly 66 passed, figpress-bokeh 67 passed, 12 tests in
+  `tests/test_sync_shared.py` (one new: no shared definition is pasted a second time). The four
+  examples built from the branch match the released PDFs within 0.01 pt (25, 18, 25 and 30 elements),
+  and `compare` against each package's reference.pdf prints the same report as the released 2026.12.10.
+  One documented change: plotly's `compare` now raises `ValueError` for different panel counts
+  instead of returning a failed NaN element.

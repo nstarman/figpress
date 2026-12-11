@@ -63,16 +63,16 @@ changed for users and gates the release; US3 wires CI and the release workflow; 
 
 ### compare (one pull request)
 
-- [ ] T017 [US1] Write `shared/tests/test_compare_core.py`: a synthetic one-frame page gives the elements `left`, `right`, `top`, `bottom` with figpress-plotly's values at `share=0.5`; a two-panel page gives `x1, x2, y1, y2` (figpress-bokeh's cases from its `tests/test_compare.py`); mismatched panel counts raise `ValueError` with the counts; a long legend line on a one-frame page at `share=0.5` does not change the frame names; fails until T018
-- [ ] T018 [US1] Create `shared/compare_core.py` from `packages/figpress-bokeh/src/figpress_bokeh/compare.py` with `compare(new, reference, tol=1.0, overlay=None, *, share=0.5)`, `share` passed to `_lines`
-- [ ] T019 [US1] Add it and its test to `shared/manifest.json` (`_compare_core.py`, `test_shared_compare_core.py`), run the script
-- [ ] T020 [P] [US1] Replace `packages/figpress-plotly/src/figpress_plotly/compare.py` with a module that re-exports `Element`, `Comparison`, `compare` and the helpers its tests import; update `packages/figpress-plotly/tests/test_native.py` for `_lines` now returning lists
-- [ ] T021 [P] [US1] Replace `packages/figpress-bokeh/src/figpress_bokeh/compare.py` with a module whose `compare` calls the shared one with `share=0.2` (its current default), re-exporting the rest
-- [ ] T022 [US1] Remove the duplicated cases from both packages' `tests/test_compare.py`; run both suites and the `cli compare` tests (`tests/test_cli.py`)
+- [x] T017 [US1] Write `shared/tests/test_compare_core.py`: a synthetic one-frame page gives the elements `left`, `right`, `top`, `bottom` with figpress-plotly's values at `share=0.5`; a two-panel page gives `x1, x2, y1, y2` (figpress-bokeh's cases from its `tests/test_compare.py`); mismatched panel counts raise `ValueError` with the counts; a long legend line on a one-frame page at `share=0.5` does not change the frame names; fails until T018
+- [x] T018 [US1] Create `shared/compare_core.py` from `packages/figpress-bokeh/src/figpress_bokeh/compare.py` with `compare(new, reference, tol=1.0, overlay=None, *, share=0.5)`, `share` passed to `_lines`
+- [x] T019 [US1] Add it and its test to `shared/manifest.json` (`_compare_core.py`, `test_shared_compare_core.py`), run the script
+- [x] T020 [P] [US1] Replace `packages/figpress-plotly/src/figpress_plotly/compare.py` with a module that re-exports `Element`, `Comparison`, `compare` and the helpers its tests import; update `packages/figpress-plotly/tests/test_native.py` for `_lines` now returning lists
+- [x] T021 [P] [US1] Replace `packages/figpress-bokeh/src/figpress_bokeh/compare.py` with a module whose `compare` calls the shared one with `share=0.2` (its current default), re-exporting the rest
+- [x] T022 [US1] Remove the duplicated cases from both packages' `tests/test_compare.py`; run both suites and the `cli compare` tests (`tests/test_cli.py`)
 
 ### No copy is left (SC-007)
 
-- [ ] T023 [US1] Add to `tests/test_sync_shared.py` a test that `def runs(`, `class Fonts` and `def _frame(` occur only under `shared/` and in the manifest's copies, so a pasted second copy fails
+- [x] T023 [US1] Add to `tests/test_sync_shared.py` a test that `def runs(`, `class Fonts` and `def _frame(` occur only under `shared/` and in the manifest's copies, so a pasted second copy fails
 
 **Checkpoint**: every piece exists once; both packages' suites are green on their own.
 

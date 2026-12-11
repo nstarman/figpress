@@ -57,9 +57,9 @@ def test_overlays_the_pdf(open_page, example, factor):
     web_b, paper_b = (np.asarray(Image.fromarray(im).filter(blur)) for im in (web, paper))
 
     frame_web, frame_paper = _lines(web, per_pt), _lines(paper, per_pt)
-    assert set(frame_web) == set(frame_paper) == {"left", "right", "top", "bottom"}
-    for edge in frame_paper:
-        assert frame_web[edge] == pytest.approx(frame_paper[edge], abs=tol), edge
+    for axis in ("x", "y"):
+        assert len(frame_web[axis]) == len(frame_paper[axis]) == 2, (axis, frame_web, frame_paper)
+        assert frame_web[axis] == pytest.approx(frame_paper[axis], abs=tol), axis
 
     checked = 0
     for i in range(GRID):
