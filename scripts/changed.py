@@ -3,7 +3,8 @@
     python3 scripts/changed.py BASE HEAD     prints packages=<json list> and site=true|false
 
 A path under packages/<p>/ selects p. Shared automation (scripts/, .github/, and anything not named
-below) selects every package. The site and the root tests select the site. Root documents, specs
+below) selects every package. A path under shared/ selects the packages named in shared/manifest.json.
+The site and the root tests select the site. Root documents, specs
 and Spec Kit files select nothing.
 """
 
@@ -18,8 +19,15 @@ DOC_DIRS = ("specs/", ".specify/", ".claude/")
 SITE_DIRS = ("site/", "tests/")
 
 
-def select(paths, packages) -> dict:
-    """{"packages": [...], "site": bool} for the changed `paths`; `packages` are the package folders."""
+def shared_users(root: Path = ROOT) -> set[str]:
+    """The packages that hold a copy of shared code, named in shared/manifest.json."""
+    manifest = json.loads((root / "shared" / "manifest.json").read_text(encoding="utf-8"))
+    return {pkg for entry in manifest["shared"] for pkg in entry["copies"]}
+
+
+def select(paths, packages, shared=None) -> dict:
+    """{"packages": [...], "site": bool} for the changed `paths`; `packages` are the package folders and
+    `shared` the packages that use shared/ (None, or one that is no package, tests everything)."""
     hit, site, everything = set(), False, False
     for p in paths:
         parts = p.split("/")
@@ -31,6 +39,11 @@ def select(paths, packages) -> dict:
                 site = site or p == "packages/figpress/family.json"
             else:
                 everything = True  # a folder that is not a package (yet): test everything
+        elif parts[0] == "shared":
+            if shared is None or not set(shared) <= set(packages):
+                everything = True
+            else:
+                hit |= set(shared)
         elif p.startswith(SITE_DIRS):
             site = True
         else:
@@ -57,7 +70,7 @@ def main(argv: list[str]) -> int:
         if r.returncode:
             print(r.stderr, file=sys.stderr)
             return 1
-        result = select(r.stdout.split(), packages)
+        result = select(r.stdout.split(), packages, shared_users())
     print(f"packages={json.dumps(result['packages'])}\nsite={'true' if result['site'] else 'false'}")
     return 0
 
