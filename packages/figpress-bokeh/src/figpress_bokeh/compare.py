@@ -5,12 +5,16 @@ several panels, whose frames are shorter than the page, so a frame line is a str
 continuous over a fifth of it.
 """
 
+from functools import partial
+
 from ._compare_core import DPI, Comparison, Element
+from ._compare_core import _lines as _core_lines
 from ._compare_core import compare as _compare
 
 __all__ = ["DPI", "Comparison", "Element", "compare"]
 
 SHARE = 0.2  # the share of the page a line must span to be a frame line
+_lines = partial(_core_lines, share=SHARE)
 
 
 def compare(new, reference, tol: float = 1.0, overlay=None) -> Comparison:
